@@ -605,3 +605,8 @@ $\delta=\pi/2$ 只保证两个分量正交，还要保证等幅才能合成圆�
 | 精确解（多极、Mie 系数） | 《[米氏理论](/Learning/2026/11/17/course-Mie-theory.html)》 |
 | 传播型 SPP、棱镜/光栅耦合 | 《[SPPs 笔记](/Learning/2026/10/27/course-SPP-plasmonics.html)》 |
 | 相位、波矢、倏逝波、边界条件 | 《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§5、§6 |
+| **第二讲：平面透镜的相位公式、涡旋、圆偏振二色性** | 《[超表面（二）](/Learning/2026/12/01/course-metasurface-planar-optics.html)》 |
+
+---
+
+> **下一篇**：《[超表面（二）：平面透镜、涡旋光束与圆偏振二色性](/Learning/2026/12/01/course-metasurface-planar-optics.html)》——把这一篇的相位分布落到具体器件上，并给出超透镜的完整相位公式。
