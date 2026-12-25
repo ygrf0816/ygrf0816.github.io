@@ -507,3 +507,8 @@ $f_0\cos\theta=h$ 是焦点到界面的垂直距离，$R\ge h$ 恒成立。用�
 | 单个颗粒的等离激元共振（本文 §3 的物理基础） | 《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§5–§7 |
 | 偶极辐射与角向分布（理解涡旋的远场） | 《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§8.3 |
 | 相位、波矢、倏逝波 | 《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§6 |
+| **第三讲：PB 几何相位、宽带消色差与手性螺旋超透镜** | 《[超表面（三）](/learning/2026/12/25/course-metasurface-pb-phase.html)》 |
+
+---
+
+> **下一篇**：《[超表面（三）：PB 几何相位、宽带消色差与手性螺旋超透镜](/learning/2026/12/25/course-metasurface-pb-phase.html)》——用大白话、琼斯矩阵与庞加莱球彻底讲透 PB 几何相位，并梳理全介质硅基超表面、宽带消色差超透镜与中红外 3D 螺旋面圆二色超透镜。
