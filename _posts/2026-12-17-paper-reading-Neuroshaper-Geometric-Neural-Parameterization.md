@@ -9,6 +9,8 @@ tags: [机器学习设计, 超表面与超材料]
 keywords: [Neuroshaper, 神经水平集, 多分辨率哈希编码, 拓扑优化, 梯度反传, 亚像素平均, 最小特征尺寸, 逆设计]
 summary: "深度精读 Jonathan A. Fan 团队发表于 npj Computational Materials (2025) 的 Neuroshaper 原论文：不浮于表面应用，直击最核心的两个问题——（1）多分辨率哈希查找表 + 无偏置小 MLP 的连续神经水平集究竟是怎么“画”出任意分辨率下都光滑的自由拓扑的？（2）光学灵敏度与最小特征尺寸、曲率、连通性等几何约束梯度究竟是怎么穿过池化、二值化与双线性插值实现端到端反传而不卡死的？"
 cover: /assets/posts_figs/paper-reading-neuroshaper/fig1.png
+series: ml-metasurface-design
+series_order: 7
 ---
 
 # [论文阅读] Neuroshaper 深度拆解：神经隐式水平集如何生成光滑拓扑并实现端到端梯度反传
@@ -27,7 +29,7 @@ cover: /assets/posts_figs/paper-reading-neuroshaper/fig1.png
 | **机构** | Stanford University；University of North Carolina at Charlotte |
 | **时间线** | 收稿 2025-01-07 → 接受 2025-07-23 → 发表 2025 |
 | **核心工具链** | Python 3.10 + PyTorch 2.2（单卡 RTX A6000 单步反传 < 2 s）+ Tidy3D 2.7（FDTD 伴随仿真） |
-| **姊妹联动** | 本文与上一篇精读的 *Nano Letters* 2026（[自由形状模式工程超表面](/Learning/2026/12/16/paper-reading-Freeform-Mode-Engineered-Metasurfaces.html)）同属核心班底，前者正是将 Neuroshaper 作为 Stage 2 边界精修引擎 |
+| **姊妹联动** | 本文与上一篇精读的 *Nano Letters* 2026（[自由形状模式工程超表面](/learning/2026/12/16/paper-reading-Freeform-Mode-Engineered-Metasurfaces.html)）同属核心班底，前者正是将 Neuroshaper 作为 Stage 2 边界精修引擎 |
 
 ---
 

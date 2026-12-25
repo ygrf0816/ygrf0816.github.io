@@ -8,6 +8,9 @@ type: 论文阅读
 tags: [机器学习设计, 超表面与超材料]
 keywords: [CVAE, PINN, FSS, GCN, 屏蔽效能]
 summary: "提出G-CVAE-PINN框架，将图条件变分自编码器与物理信息神经网络结合，实现超宽带频率选择表面逆设计，经物理约束与制备测试验证。"
+series: ml-metasurface-design
+series_order: 2
+cover: /assets/posts_figs/paper-reading-g-cvae-pinn-fss/fig01_g_cvae_pinn_architecture.png
 ---
 
 # [论文阅读] 图条件变分自编码器结合物理信息神经网络的超宽带频率选择表面逆设计
@@ -75,6 +78,12 @@ summary: "提出G-CVAE-PINN框架，将图条件变分自编码器与物理信�
 ## 三、模型架构：G-CVAE-PINN
 
 ### 3.1 总体流程
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-g-cvae-pinn-fss/fig01_g_cvae_pinn_architecture.png" alt="图1 G-CVAE-PINN 超宽带频率选择表面逆向设计框架与物理约束流" />
+</div>
+
+*图 1（架构示意图）：G-CVAE-PINN 框架整体数据流、等效电路（ECM）物理约束支路、混合损失函数构成及 $\lambda_3(t)$ 余弦退火调度曲线。*
 
 ```
 FSS 几何图结构 (Graph) + S₂₁参数
@@ -222,6 +231,12 @@ $$\text{UQ}(f_k) = \left|\hat{S}_{21}(f_k) - S_{21}^{\text{ECM}}(f_k)\right|^2$$
 ## 五、实验结果与验证
 
 ### 5.1 模型性能指标
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-g-cvae-pinn-fss/fig02_fss_performance_metrics.png" alt="图2 G-CVAE-PINN 模型精度评估与谐振频率预测验证" />
+</div>
+
+*图 2：不同谐振阶数 FSS 的 $R^2$ 与 MSE 区间（左，原文 5.1 节）及目标与预测谐振频率散点对照（右，原文 5.2 节），附实测 30×30 阵列关键性能指标。*
 
 | FSS 类型 | $R^2$ | MSE (GHz²) |
 |---------|-------|-----------|

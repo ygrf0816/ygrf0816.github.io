@@ -1,0 +1,10 @@
+---
+# 全文搜索语料（构建时 Liquid 生成；搜索页按需异步加载）
+---
+{
+{%- for post in site.posts -%}
+{%- assign pid = post.id | split: '/' | last | remove: '.html' -%}
+{%- assign body_text = post.content | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 20000, '' -%}
+  {{ pid | jsonify }}: {{ body_text | jsonify }}{%- unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}

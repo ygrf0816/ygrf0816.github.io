@@ -8,6 +8,9 @@ type: 论文阅读
 tags: [光谱表征, 光学常数反演]
 keywords: [VMD分解, 过零点拟合, 空间载波干涉, 晶圆测厚]
 summary: "用VMD分解剥离污染信号后只拟合过零点序列测半导体晶圆厚度，并以空间载波干涉自动校正倾斜误差。"
+series: nk-ellipsometry-deep
+series_order: 6
+cover: /assets/posts_figs/paper-reading-film-thickness-vmd/fig01_vmd_zerocrossing_and_tilt.png
 ---
 
 # [论文阅读] 基于反射光谱拟合技术的半导体薄膜厚度测量与误差校正方法
@@ -71,6 +74,12 @@ $$I(\lambda) = a(\lambda) + b(\lambda)\cos\left(\frac{2\pi}{\lambda} \cdot 2n(\l
 ---
 
 ## 方法一：改进的频率拟合法（核心创新）
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-film-thickness-vmd/fig01_vmd_zerocrossing_and_tilt.png" alt="图1 VMD过零点频率拟合与空间载波干涉倾斜校正原理" />
+</div>
+
+*图 1（原理示意图）：VMD 过零点频率拟合测厚通道与 532 nm 空间载波干涉倾斜角自动校正通道的双通道系统架构。*
 
 ### 整体思路
 
@@ -213,6 +222,12 @@ $$d = d_e \cdot \cos\left(\arcsin\left(\frac{N \cdot \lambda_l}{2D}\right)\right
 **关键发现**：评价函数 $F$ 的图像中，全谱拟合法的最优点 $F \approx 5000$ 且曲线模糊；频率拟合法的 $F \approx 0$，最优点像尖峰一样清晰可辨。
 
 ### 倾斜校正实验结果
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-film-thickness-vmd/fig02_vmd_signal_and_tilt_error.png" alt="图2 非平稳干涉谱VMD分解过零点提取与倾斜校正误差对比" />
+</div>
+
+*图 2（模拟与实验图）：（a）按文中公式 $I(\lambda)=a(\lambda)+b(\lambda)\cos(4\pi nd/\lambda)$ 数值模拟示意的非平稳反射谱 VMD 分解（剥离背景 $\mathrm{IMF}_2$）与过零点提取；（b）原文 1.0°、2.0°、3.0° 倾斜角下校正前后的厚度测量误差对比。*
 
 样品在 0.2° ~ 3.0° 范围内以 0.2° 步长倾斜，验证校正效果：
 

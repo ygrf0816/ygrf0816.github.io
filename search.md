@@ -14,7 +14,7 @@ full_width: true
              placeholder="输入关键词，空格分词，例如「VO₂ 镀膜 工艺」" aria-label="站内搜索框" />
       <button type="button" id="search-clear" class="search-clear" aria-label="清空搜索" hidden>×</button>
     </label>
-    <p class="search-hint">按 <kbd>↑</kbd> <kbd>↓</kbd> 切换结果，<kbd>Enter</kbd> 打开，<kbd>Esc</kbd> 清空 · 支持 <code>?q=…</code> 与 <code>?tag=…</code> 深链</p>
+    <p class="search-hint">按 <kbd>↑</kbd> <kbd>↓</kbd> 切换结果，<kbd>Enter</kbd> 打开，<kbd>Esc</kbd> 清空 · 支持 <code>?q=…</code>、<code>?tag=…</code>、<code>?year=…</code>、<code>?series=…</code> 深链</p>
   </section>
 
   <section class="search-filters" id="search-filters" aria-label="结果过滤">
@@ -24,6 +24,14 @@ full_width: true
     </div>
     <div class="filter-row" data-filter="type">
       <span class="filter-label">类型</span>
+      <div class="filter-opts" role="radiogroup"></div>
+    </div>
+    <div class="filter-row" data-filter="year">
+      <span class="filter-label">年份</span>
+      <div class="filter-opts" role="radiogroup"></div>
+    </div>
+    <div class="filter-row" data-filter="series">
+      <span class="filter-label">专题</span>
       <div class="filter-opts" role="radiogroup"></div>
     </div>
     <div class="filter-row" data-filter="tag">

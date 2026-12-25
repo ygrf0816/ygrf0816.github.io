@@ -8,6 +8,9 @@ type: 专题调研
 tags: [相变材料, 超表面与超材料, 热辐射调控]
 keywords: [MIM腔, DBR, HCG, TCO, 发射率]
 summary: "诊断VO?/BaF?/Ag MIM可见光吸收根源，比较DBR、HCG光栅与TCO等反射增强方案，给出兼顾可见高反与中红外动态发射率的路径。"
+series: pcm-thermal-radiation
+series_order: 6
+cover: /assets/posts_figs/survey-vo2-baf2-ag-mim/fig01_mim_compatibility_schemes.png
 ---
 
 # [专题调研] VO₂/BaF₂/Ag MIM 超表面：可见光高反射与中红外动态发射率兼容方案
@@ -31,6 +34,12 @@ summary: "诊断VO?/BaF?/Ag MIM可见光吸收根源，比较DBR、HCG光栅与T
 ---
 
 ## 2. 已有方案综述
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-vo2-baf2-ag-mim/fig01_mim_compatibility_schemes.png" alt="图1 VO₂/BaF₂/Ag MIM 可见光高反射与中红外动态发射率兼容方案截面示意" />
+</div>
+
+*图 1（示意图）：原始 VO₂/BaF₂/Ag MIM 结构的可见光双程吸收痛点与三类代表性兼容架构（方案 A 顶层 DBR 太阳反射器、方案 B Si/Ge 高对比度光栅 HCG、方案 D TCO 频率选择性背反射器）截面对比。*
 
 根据公开文献，目前实现 "可见光高反射 + 中红外动态发射率" 兼容的方案主要分为三大类：
 
@@ -244,6 +253,12 @@ TCO（如AZO：Al掺杂ZnO，载流子浓度5.8×10²⁰ cm⁻³）的独特性�
 ---
 
 ## 8. 综合建议：三条推荐技术路线
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-vo2-baf2-ag-mim/fig02_mim_schemes_comparison.png" alt="图2 不同兼容方案的太阳吸收率 α 与中红外发射率调制 Δε 定量对比" />
+</div>
+
+*图 2（定量对比）：(a) 文中引用的代表性兼容方案在太阳吸收率 α 与中红外发射率调制 Δε 上的分布对比（左上绿色区为低 α、高 Δε 目标区）；(b) 三条推荐技术路线的预期 α 与 Δε 性能区间。*
 
 | 路线 | 方案组合 | 预期α | 预期Δε | 工艺复杂度 | 推荐场景 |
 |------|---------|-------|--------|-----------|---------|

@@ -9,13 +9,15 @@ tags: [超表面与超材料, 等离激元]
 keywords: [超透镜, 相位公式, 广义斯涅尔定律, 涡旋光束, 贝塞尔光束, 圆偏振二色性, 四分之一波片]
 summary: "这一讲把“会调相位”变成“会做器件”：先把超透镜的相位公式从等相位条件一步步推出来，说明 f0、θ、φ 三个参数各自对应什么，并证明它正入射时就是上一篇的双曲相位、离轴时等于“透镜 + 棱镜”；再讲矩形环孔径的相位调控机理、锥形镜与贝塞尔光束、涡旋光束的螺旋相位，最后落到圆偏振二色性与超薄四分之一波片。"
 cover: /assets/posts_figs/course-metasurface-planar-optics/fig02_phase_map.png
+series: nanophotonics-course
+series_order: 6
 ---
 
 # [课程笔记] 超表面（二）：平面透镜、涡旋光束与圆偏振二色性
 
 > **一句话概括**：上一篇回答“相位怎么调”，这一篇回答“调出来的相位能做什么”。核心是一张公式——它把“让所有单元到焦点等相位”翻译成界面上的相位分布，正入射时退化成双曲透镜，离轴时自动多出一个倾斜项。抓住这一条，平面透镜、锥形镜、涡旋片、波片都是它的不同解。
 
-> **读前提示**：这篇接着《[超表面（一）](/Learning/2026/11/24/course-metasurface-generalized-snell.html)》往下写。§2 的推导只用到上一篇的广义斯涅尔定律 (4.1) 与相位突变的概念；§6 会用到那篇 §6 的波片基础（$\delta=2\pi(n_y-n_x)l/\lambda_0$）。等离激元共振的部分见《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§7。
+> **读前提示**：这篇接着《[超表面（一）](/learning/2026/11/24/course-metasurface-generalized-snell.html)》往下写。§2 的推导只用到上一篇的广义斯涅尔定律 (4.1) 与相位突变的概念；§6 会用到那篇 §6 的波片基础（$\delta=2\pi(n_y-n_x)l/\lambda_0$）。等离激元共振的部分见《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§7。
 
 ---
 
@@ -262,7 +264,7 @@ V 形天线是“金属散射体”，适合做透射式、但效率受交叉偏
 | $L$（长边） | 决定共振位置（相位曲线的拐点） | 曲线整体左右平移 |
 | $W$（缝宽） | 决定相位值（$0$–$2\pi$ 全靠它扫） | 同一波长下相位随 $W$ 单调变化 |
 
-最右侧那个透射峰就是**局域表面等离激元（LSPP）引起的超透射**：缝宽一改，共振条件变，透射峰位置跟着动。这里的物理与《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§7 完全一致，只是把“球”换成了“矩形环”。
+最右侧那个透射峰就是**局域表面等离激元（LSPP）引起的超透射**：缝宽一改，共振条件变，透射峰位置跟着动。这里的物理与《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§7 完全一致，只是把“球”换成了“矩形环”。
 
 ### 3.2 从单元到透镜
 
@@ -502,11 +504,11 @@ $f_0\cos\theta=h$ 是焦点到界面的垂直距离，$R\ge h$ 恒成立。用�
 
 | 内容 | 在哪篇 |
 |---|---|
-| 相位突变、广义斯涅尔定律、V 形天线 | 《[超表面（一）](/Learning/2026/11/24/course-metasurface-generalized-snell.html)》§1–§4 |
-| 常规波片与超表面四分之一波片 | 《[超表面（一）](/Learning/2026/11/24/course-metasurface-generalized-snell.html)》§6–§7 |
-| 单个颗粒的等离激元共振（本文 §3 的物理基础） | 《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§5–§7 |
-| 偶极辐射与角向分布（理解涡旋的远场） | 《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§8.3 |
-| 相位、波矢、倏逝波 | 《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§6 |
+| 相位突变、广义斯涅尔定律、V 形天线 | 《[超表面（一）](/learning/2026/11/24/course-metasurface-generalized-snell.html)》§1–§4 |
+| 常规波片与超表面四分之一波片 | 《[超表面（一）](/learning/2026/11/24/course-metasurface-generalized-snell.html)》§6–§7 |
+| 单个颗粒的等离激元共振（本文 §3 的物理基础） | 《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§5–§7 |
+| 偶极辐射与角向分布（理解涡旋的远场） | 《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§8.3 |
+| 相位、波矢、倏逝波 | 《[预备知识](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§6 |
 | **第三讲：PB 几何相位、宽带消色差与手性螺旋超透镜** | 《[超表面（三）](/learning/2026/12/25/course-metasurface-pb-phase.html)》 |
 
 ---

@@ -9,6 +9,8 @@ tags: [超表面与超材料, 等离激元, 光学设计]
 keywords: [PB相位, 几何相位, 琼斯矩阵, 消色差超透镜, 手性超表面, 圆二色性]
 summary: "从金属等离激元的损耗瓶颈切入全介质超表面，用照镜子直观图像、琼斯矩阵严谨推导与庞加莱球几何三条路线彻底讲透 Pancharatnam–Berry (PB) 几何相位（含课件公式符号勘误）；随后梳理全介质硅基梯度器件、PB+共振联合宽带消色差超透镜，以及中红外 3D 螺旋面圆二色超透镜从 4.5% 到 78.5% 的四代演进。"
 cover: /assets/posts_figs/course-metasurface-pb-phase/fig01_pb_mirror_intuition.png
+series: nanophotonics-course
+series_order: 7
 ---
 
 # [课程笔记] 超表面（三）：PB 几何相位、宽带消色差与手性螺旋超透镜

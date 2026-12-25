@@ -9,6 +9,8 @@ tags: [热辐射调控, 超表面与超材料]
 keywords: [基尔霍夫定律, n-InAs, 磁光效应, 导模共振, 非互易]
 summary: "用磁光n-InAs加导模共振结构构建非互易热辐射器，磁场下发射率与吸收率不再相等，直接观测到基尔霍夫定律被违背。"
 cover: /assets/posts_figs/2026-03-26-paper-reading-violate-kirchhoff-law/image-20260326150218733.png
+series: pcm-thermal-radiation
+series_order: 3
 ---
 
 # 违背基尔霍夫热辐射定律的超表面结构

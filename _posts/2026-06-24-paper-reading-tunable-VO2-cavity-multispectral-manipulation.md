@@ -8,6 +8,9 @@ type: 论文阅读
 tags: [相变材料, 超表面与超材料]
 keywords: [VO₂, 串联FP腔, 多光谱调控, 辐射冷却]
 summary: "串联法珀腔中嵌入VO₂相变膜，在可见、红外、太赫兹、微波全波段实现三态切换与透射调谐。"
+series: pcm-thermal-radiation
+series_order: 8
+cover: /assets/posts_figs/paper-reading-tunable-vo2-cavity/fig01_tandem_fp_cavity.png
 ---
 
 # [论文阅读] 可调谐 VO₂ 腔实现从可见光到微波的多光谱操控
@@ -67,6 +70,12 @@ summary: "串联法珀腔中嵌入VO₂相变膜，在可见、红外、太赫�
 - 两腔通过**Si 选择性透明层**隔离：Si 在 VIS 区不透明（作为反射底），在 IR–THz–MW 区高透明（作为光学通道）。
 
 ### 2.2 结构分层（从顶到底）
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-tunable-vo2-cavity/fig01_tandem_fp_cavity.png" alt="图1 串联双法珀腔与 Si 选择性透明层全波段操控架构" />
+</div>
+
+*图 1（示意图）：串联双法珀腔（TFP + BFP）与 150 nm Si 选择性透明层的截面架构及三波段独立分工机制。Si 层在可见光区不透明、在红外至微波区高透明；500 nm VO₂ 层作为可开关反射镜打破传统金属衬底屏蔽效应。*
 
 ```
 [顶层 VO₂ 薄膜（半透层）]      ← 15 nm（典型）
@@ -201,6 +210,12 @@ $$
 - **波长无关性**：THz–MW 谱线不随 HfO₂ 厚度变化，与理论一致（Drude 响应对介电层厚度不敏感）。
 
 ### 5.4 与现有技术的全面对比
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-tunable-vo2-cavity/fig02_multispectral_tuning.png" alt="图2 VO₂ 串联腔在可见光至微波全波段的动态调谐性能" />
+</div>
+
+*图 2（定量汇总）：(a) 器件在红外透射/吸收/反射三态、太赫兹（0.1–3 THz）及微波（12–18 GHz）波段 M 相与 R 相之间的调谐幅度汇总；(b) 覆盖 400 nm – 3 cm（光谱跨度 10⁵）各子波段的调控机制与响应特征。*
 
 本文绘制了覆盖 VIS–IR–THz–MW 的对比图（Fig. 1d），强调：
 - **本工作**是**唯一**同时实现：

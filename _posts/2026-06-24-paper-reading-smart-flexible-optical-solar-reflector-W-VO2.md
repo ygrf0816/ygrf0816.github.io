@@ -8,6 +8,9 @@ type: 论文阅读
 tags: [相变材料, 热辐射调控]
 keywords: [掺钨VO₂, meta-OSR, EBL, NIL, 辐射制冷]
 summary: "报道掺钨VO₂超表面基智能柔性光学太阳反射镜，实现空间辐射制冷的高太阳反射与红外发射切换，经ESA空间鉴定测试验证大面积器件适用性。"
+series: pcm-thermal-radiation
+series_order: 7
+cover: /assets/posts_figs/paper-reading-w-vo2-osr/fig01_meta_osr_structure.png
 ---
 
 # [论文阅读] 基于 W:VO₂ 超表面的空间辐射制冷智能柔性光学太阳反射镜
@@ -57,6 +60,12 @@ summary: "报道掺钨VO₂超表面基智能柔性光学太阳反射镜，实�
 ## 二、器件结构设计
 
 ### 2.1 整体架构（meta-OSR）
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-w-vo2-osr/fig01_meta_osr_structure.png" alt="图1 柔性大面积 W:VO₂ meta-OSR 层状结构与双工作态热控机制" />
+</div>
+
+*图 1（示意图）：10 × 10 cm² 聚酰亚胺基底柔性 W:VO₂ meta-OSR 器件截面（LESR 太阳反射盖层 / W:VO₂ 超表面 / SiO₂ 间隔层 / Al 底镜）以及冷态绝缘相保温与热态金属相等离激元共振散热的双工作态机制。*
 
 ```
 [LESR 顶层：低发射率太阳反射盖层]
@@ -191,6 +200,12 @@ summary: "报道掺钨VO₂超表面基智能柔性光学太阳反射镜，实�
 | 湿度测试后（EoT） | 0.22 | 0.75 | 0.33 | 30 |
 
 **结论**：全序列测试后性能几乎无退化，附着力 > 4B（ASTM D3359），弯曲后涂层无损伤。
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-w-vo2-osr/fig02_meta_osr_qualification.png" alt="图2 ESA 空间鉴定测试稳定性与现有工作横向对比" />
+</div>
+
+*图 2（定量对比）：(a) 等效 GEO 2 年环境的 ESA/ECSS 全序列空间鉴定测试各阶段（BoL → 热测试 → 辐照测试 → 湿度测试 EoT）太阳吸收率 α、热态发射率 ε_hot 与 Δε 变化曲线；(b) 本工作与文献实验/仿真 VO₂ 热控器件的 α–Δε 横向对比。*
 
 ---
 

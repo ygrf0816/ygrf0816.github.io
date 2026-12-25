@@ -9,6 +9,8 @@ tags: [等离激元, 色散模型]
 keywords: [Mie理论, 矢量球谐, 多极展开, 消光截面, 尺寸参数]
 summary: "从准静态为什么会失效讲起，用矢量球谐把内外场展开、解出 Mie 系数，再由级数得到消光与散射截面。给出多极激发次序、Q_ext 趋于 2 的几何光学极限，并用自算的 Mie 级数把准静态修正的适用范围钉在 60 nm。"
 cover: /assets/posts_figs/course-Mie-theory/fig02_multipole.png
+series: nanophotonics-course
+series_order: 4
 ---
 
 # [课程笔记] 米氏理论（Mie Theory）：从矢量谐波到多极共振
@@ -17,7 +19,7 @@ cover: /assets/posts_figs/course-Mie-theory/fig02_multipole.png
 
 > **读这篇之前，最好先有三样东西**
 >
-> 1. **麦克斯韦四句话 + 边界条件**——本文第 3 节整节都在用它，见《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§4、§5。
+> 1. **麦克斯韦四句话 + 边界条件**——本文第 3 节整节都在用它，见《[预备知识](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§4、§5。
 > 2. **为什么球坐标要分离变量、为什么出现 Legendre 多项式**——见预备知识 §7、§8。
 > 3. **Bessel 函数是干什么的**——见预备知识 §9。Mie 系数里那些 $\psi$、$\xi$ 就是它。
 >
@@ -34,7 +36,7 @@ cover: /assets/posts_figs/course-Mie-theory/fig02_multipole.png
 | **参考教材** | Maier, *Plasmonics*, Springer 2007, Ch.5 §5.3；Mie 系数的标准形式取自 Bohren & Huffman, *Absorption and Scattering of Light by Small Particles*, Wiley 1983 |
 | **内容主线** | 准静态的三条边界 → 矢量球谐 → Mie 系数 → 截面 → 多极次序 → 与准静态的定量对照 |
 | **配套图** | 4 张按 Mie 级数自算的曲线 + 2 张课件原片 |
-| **配套笔记** | 《[局域表面等离激元（LSP）](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》；《[表面等离激元极化激元（SPPs）](/Learning/2026/10/27/course-SPP-plasmonics.html)》；《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》 |
+| **配套笔记** | 《[局域表面等离激元（LSP）](/learning/2026/11/10/course-LSP-localized-plasmon.html)》；《[表面等离激元极化激元（SPPs）](/learning/2026/10/27/course-SPP-plasmonics.html)》；《[预备知识](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》 |
 
 ---
 
@@ -172,7 +174,7 @@ $$
 
 **先说这一步在干什么**：上一节写出了三组带未知系数的展开式（入射、球内、散射），但系数还没定。定系数的唯一工具就是"场在界面上必须连续"——球内和球外的解要在 $r=a$ 上严丝合缝地接起来，不能有跳变。
 
-具体到球界面，用的是两条（推导见[预备知识 §5](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)）：
+具体到球界面，用的是两条（推导见[预备知识 §5](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)）：
 
 | 条件 | 物理 |
 | --- | --- |
@@ -246,7 +248,7 @@ $$
 
 ### 4.1 级数形式
 
-**先把"截面"这个词说清楚**（完整定义见[预备知识 §11](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)）。
+**先把"截面"这个词说清楚**（完整定义见[预备知识 §11](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)）。
 
 截面不是颗粒的真实面积，而是**等效挡光面积**：
 

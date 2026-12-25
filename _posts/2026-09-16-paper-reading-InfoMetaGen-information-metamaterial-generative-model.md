@@ -9,6 +9,8 @@ tags: [机器学习设计, 超表面与超材料]
 keywords: [扩散模型, 功能适配器, 全息编码, 逆设计]
 summary: "扩散预训练加轻量功能适配器迁移到信息超材料，统一超原子与非均匀编码阵列设计，全息任务耗时降三个数量级。"
 cover: /assets/posts_figs/paper-reading-InfoMetaGen-information-metamaterial-generative-model/fig_p03_01.png
+series: ml-metasurface-design
+series_order: 5
 ---
 
 # [论文阅读] 信息超材料设计的生成模型 InfoMetaGen
@@ -411,7 +413,7 @@ F_sph_coord   ← 条件嵌入特征
 
 - 近场聚焦（$x,y,z$）：同一条管线，只是 3 个标量（Eq. 23–27）；
 - 全息（MNIST 28×28 灰度图）：Conv3×3 + SiLU → Flatten → MLP + SiLU → reshape → Conv3×3（Eq. 28–30）。**图像条件反而更简单：先压成向量再铺回 64×64**，而不是直接把 28×28 图当空间条件用；
-- bit-type（标量 $b$：1-bit 记 0，3-bit 记 1）：两层 FC → $\mathbf{h}^2_{bit}\in\mathbb{R}^{H\times W\times C}$ → **unflatten** 成 $H\times W\times C$ → 两层 3×3 Conv → $\mathbf{F}_{bit}$（Eq. 18–20）。
+- bit-type（标量 $b$：1-bit 记 0，3-bit 记 1）：两层 FC → $$\mathbf{h}^2_{bit}\in\mathbb{R}^{H\times W\times C}$$ → **unflatten** 成 $H\times W\times C$ → 两层 3×3 Conv → $$\mathbf{F}_{bit}$$（Eq. 18–20）。
 
 **Step 2｜拼接融合成统一条件**
 

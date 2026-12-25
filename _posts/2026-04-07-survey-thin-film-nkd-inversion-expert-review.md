@@ -8,6 +8,9 @@ type: 专题综述
 tags: [光学常数反演, 光学设计]
 keywords: [Swanepoel, Minkov, 椭偏仪, 唯一性, CMA-ES]
 summary: "基于22篇薄膜光学特性论文综评，梳理并深度评价反演方法的歧义、仪器依赖与智能化程度，给出方法选择指南。"
+series: nk-ellipsometry-deep
+series_order: 10
+cover: /assets/posts_figs/survey-thin-film-nkd-expert-review/fig01_nkd_taxonomy_and_evolution.png
 ---
 
 # [专题综述] 薄膜光学常数与厚度 (n, k, d) 反演方法综合评述
@@ -19,6 +22,12 @@ summary: "基于22篇薄膜光学特性论文综评，梳理并深度评价反�
 ---
 
 ## 一、方法分类总览
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-thin-film-nkd-expert-review/fig01_nkd_taxonomy_and_evolution.png" alt="图1 薄膜n,k,d反演五大方法体系与智能化升级路径" />
+</div>
+
+*图 1（综述架构图）：基于 22 篇薄膜光学特性反演论文梳理的五大方法体系、智能化水平演进路径与三大前沿融合趋势。*
 
 ### 1.1 经典包络线方法
 
@@ -75,6 +84,12 @@ summary: "基于22篇薄膜光学特性论文综评，梳理并深度评价反�
 ```
 
 ### 2.2 材料丰富度评估
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-thin-film-nkd-expert-review/fig02_nkd_survey_stats.png" alt="图2 22篇综述覆盖材料分布与椭偏仪依赖程度评估" />
+</div>
+
+*图 2（统计图）：（a）22 篇综述论文验证材料的类别分布；（b）各反演方法对椭偏仪的依赖程度统计及三类根本歧义说明。*
 
 | 材料类别 | 验证论文数 | 代表材料 |
 |----------|------------|----------|

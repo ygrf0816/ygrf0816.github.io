@@ -1,0 +1,28 @@
+- slug: nanophotonics-course
+  name: 纳米光子学课程笔记
+  color: "#a21caf"
+  desc: 从电磁预备知识、SPP/LSP、Mie 散射到超表面与 PB 几何相位的完整课程主线
+- slug: nk-ellipsometry-deep
+  name: 薄膜反演精读与椭偏测量
+  color: "#3a5fcd"
+  desc: 旋转检偏器椭偏原理、ML 椭偏（SUNDIAL）、色散模型与 R/T 反演综述及核心精读
+- slug: nk-inversion
+  name: 薄膜光学常数反演速览（22 篇）
+  color: "#0f766e"
+  desc: 22 篇经典与前沿薄膜 n,k,d 反演论文结构化速览，涵盖包络线、双厚度、偏振反射与智能优化
+- slug: pcm-thermal-radiation
+  name: 相变材料与动态热辐射调控
+  color: "#dc2626"
+  desc: VO₂/GST 相变光学器件、辐射制冷、非互易热辐射、多光谱调控与动态热辐射全景综述
+- slug: ml-metasurface-design
+  name: 机器学习电磁与超表面逆设计
+  color: "#4d7c0f"
+  desc: G-CVAE/PINN、域适应、大模型 CoSP、生成式 InfoMetaGen 到自由形状 Neuroshaper
+- slug: cad-generation
+  name: AI 驱动参数化 CAD 生成
+  color: "#334155"
+  desc: CAD-Coder、Drawing2CAD、Ortho2CAD 与 CADDesigner 四篇代表性工作精读
+- slug: uv-optics-filter
+  name: 222 nm 深紫外超窄带滤光片调研
+  color: "#0e7490"
+  desc: 222 nm 远紫外灭菌滤光片的多层膜可行性与超表面路线深度分析

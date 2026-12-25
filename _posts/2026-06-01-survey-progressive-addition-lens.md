@@ -8,6 +8,7 @@ type: 专题调研
 tags: [光学设计, 机器学习设计]
 keywords: [自由曲面, NURBS, PINN, 视觉眩晕, 附加光度]
 summary: "综述渐进多焦点镜片自由曲面设计方法与佩戴不适因素，梳理NURBS、PINN、CNN在镜片设计与个性化推荐中的应用进展。"
+cover: /assets/posts_figs/survey-progressive-addition-lens/fig01_pal_zones_and_astigmatism.png
 ---
 
 # [专题调研] 渐进镜（Progressive Addition Lens）研究综述
@@ -54,6 +55,12 @@ summary: "综述渐进多焦点镜片自由曲面设计方法与佩戴不适因�
 - 八阶多项式像散推离（8th-order polynomial astigmatism push-off）
 
 **软设计 vs 硬设计**：这是两类经典的折中策略——
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-progressive-addition-lens/fig01_pal_zones_and_astigmatism.png" alt="图1 渐进多焦点镜片功能分区与软硬设计像散分布原理示意" />
+</div>
+
+*图 1（原理示意）：基于双曲正切通道模型的 PAL 平均球面度 $M$ 分布（左），以及硬设计（中）与软设计（右）在周边像散集中程度与通道宽度上的典型折中。*
 
 | 特性 | 软设计（Soft Design） | 硬设计（Hard Design） |
 |------|---------------------|---------------------|
@@ -615,6 +622,12 @@ SVD + BO + ML 的联合框架（arxiv:2411.05496 中提及）代表了光学设�
 | **符号回归（SR）** | 进化算法发现解析表达式 | 可解释性强、可发现新公式 | 表达能力有限 | ☆☆☆☆☆ 尚无 | — |
 
 ### 5.5 推荐的 PAL 智能设计全流水线
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-progressive-addition-lens/fig02_pal_ml_design_and_factors.png" alt="图2 DRT 与传统优化算法性能对比及运动病易感性关联双眼视功能差异" />
+</div>
+
+*图 2：DRT 与 SA/PSO/GA 的优化耗时与总评价函数对比（左，Pan et al., AO 2025），运动病易感组与正常组在双眼视功能指标上的 Cohen's $d$ 效应量（右，J. Clin. Med. 2026），以及底部汇总的多层智能 PAL 设计全流水线。*
 
 将上述方法组合，可构建以下**多层智能 PAL 设计流水线**：
 

@@ -8,6 +8,9 @@ type: 论文阅读
 tags: [相变材料, 热辐射调控, 机器学习设计]
 keywords: [PTAM, 半自监督, HfO₂, FP腔, 发射率]
 summary: "用半自监督学习与相变自适应的PTAM架构预测VO₂基智能辐射器件性能，嵌入TMM求解器做代理模型，实现发射率光谱重建与反演。"
+series: pcm-thermal-radiation
+series_order: 5
+cover: /assets/posts_figs/paper-reading-ptam-vo2/fig01_ptam_architecture.png
 ---
 
 # [论文阅读] 半自监督学习与相变自适应预测 VO₂ 基智能辐射器件性能
@@ -138,6 +141,12 @@ $$L_{\text{rec}} = L(\hat{x}, x) + L(\hat{y}, y) = \frac{1}{n}\sum_{i=1}^{n}\|\h
 
 ### 4.1 整体架构
 
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-ptam-vo2/fig01_ptam_architecture.png" alt="图1 PTAM 半自监督分支网络架构与 VO₂ 基智能辐射器件结构" />
+</div>
+
+*图 1（示意图）：PTAM 半自监督分支网络架构与四层 F–P 腔智能辐射器件（VO₂ / HfO₂ / Al）截面结构。高/低温孪生光谱共享 Encoder 提取厚度隐信息 THI，再经独立 Switch 分支输出等效复折射率并由含代理模型的 Decoder 重建光谱。*
+
 ```
                     ┌─────────────────────────────────────────┐
                     │               PTAM 架构                  │
@@ -226,6 +235,12 @@ $$L_{\text{rec}} = L(\hat{x}, x) + L(\hat{y}, y) = \frac{1}{n}\sum_{i=1}^{n}\|\h
   - ε_H 等高线：中心位置 ε_H 从 0.501 → 0.764
   - Δε 峰值坐标向 (48, 720) 移动，最大 Δε = **0.5380**
 - 验证了 THI ≈ (50, 800) 附近 Δε 最大的先验假设
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-ptam-vo2/fig02_ptam_performance.png" alt="图2 PTAM 自适应校正前后的发射率特征与代理模型加速效果" />
+</div>
+
+*图 2（定量对比）：(a) 引入自适应校正前后发射率等高线中心位置（ε_L、ε_H）与最大 Δε 峰值（0.5380）对比；(b) 张量化 tTMM 求解器（9–46 s/batch）与 5→1 神经网络代理模型（~0.002 s/batch）单批计算耗时对比（对数坐标）。*
 
 ### 5.4 Monte Carlo 统计验证
 - 15000 个虚拟样本在发射率等高线图上采样

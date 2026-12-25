@@ -9,6 +9,7 @@ tags: [CAD 生成, 机器学习设计]
 keywords: [CadQuery, LLaVA, GenCAD-Code, 视觉指令微调]
 series: cad-generation
 series_order: 1
+cover: /assets/posts_figs/paper-reading-cad-coder/fig01_cad_coder_architecture.png
 summary: "微调开源VLM直接输出CadQuery脚本生成参数化CAD，构建GenCAD-Code数据集，缓解合成数据分布受限与几何幻觉问题。"
 ---
 
@@ -73,6 +74,12 @@ CAD 建模（画草图→定义约束→拉伸实体）至今仍高度依赖人�
 ```
 图像(336×336) → CLIP-ViT-L-336px（冻结）→ 2层MLP（可训练）→ Vicuna-13B-v1.5（可训练）→ CadQuery 代码
 ```
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-cad-coder/fig01_cad_coder_architecture.png" alt="图1 CAD-Coder 系统架构、两阶段微调与 IOU_best 评估协议示意图" />
+</div>
+
+*图 1（示意图）：CAD-Coder 端到端推理架构（LLaVA 1.5）、两阶段视觉指令微调配置、GenCAD-Code 数据集构建链路及基于惯性矩归一化与 SVD 主轴对齐的 IOU_best 评估协议（依据 arXiv:2505.14646 正文绘制）。*
 
 - **视觉编码器**：CLIP-ViT-L-336px（高分辨率版本，捕捉细节）；
 - **LLM**：Vicuna-13B-v1.5（13B 参数）；
@@ -159,6 +166,12 @@ $$n(\Omega) = \left\{ \frac{x - \bar{x}}{\sqrt{\dfrac{\mathrm{tr}(I)}{2\,\mathrm
 **反直觉发现**：代码专精 LLM 版本反而略差。原因诊断：
 - Qwen2.5-Coder 预训练上下文长达 131k tokens，生成复杂模型时"刹不住车"，超出 4096 限制被**中途截断**（5/100 的语法错误全是这种情况）；Vicuna 预训练上下文恰为 4096，与数据集天然匹配；
 - 降学习率保预训练知识 → 微调任务性能下降（经典 catastrophic forgetting 权衡）。
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-cad-coder/fig02_cad_coder_benchmark.png" alt="图2 CAD-Coder 主基准对比与代码型 LLM 基座消融" />
+</div>
+
+*图 2（数据图）：（a）100 样本测试子集上各开源/闭源 VLM 与 CAD-Coder 的 IOU_best 及语法有效率 VSR 对比（Table 2）；（b）不同 LLM 基座与学习率下的变体消融结果（Table 3）。*
 
 ### 4.3 泛化实验（本文最有价值的部分）
 

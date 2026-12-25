@@ -8,6 +8,9 @@ type: 专题调研
 tags: [超表面与超材料, 光学设计]
 keywords: [Mie共振, BIC, AlN, Damascene工艺]
 summary: "深挖超表面窄带滤波路线，论证Mie共振谷加BIC透射峰可绕开多层膜吸收累积矛盾，给出分阶段验证方案。"
+series: uv-optics-filter
+series_order: 2
+cover: /assets/posts_figs/survey-222nm-metasurface-deep-dive/fig01_duv_materials_bandgap.png
 ---
 
 # [专题调研] 222 nm 超窄带滤光片：超表面路线深度分析
@@ -46,6 +49,12 @@ summary: "深挖超表面窄带滤波路线，论证Mie共振谷加BIC透射峰�
 | **Tamm 等离激元 (TPP)** | 金属/DBR 界面表面态 | 10²–10³ | 透射型 bandpass ✅ | ⚠️ 需金属 Al，DUV 损耗大 |
 
 ### 2.2 最有前途的方案：Mie 共振谷 + BIC 透射峰
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-222nm-metasurface-deep-dive/fig02_mie_bic_and_roadmap.png" alt="图2 Mie 消光谷加 BIC 透射峰机制与 Damascene 加工及三阶段实施路线" />
+</div>
+
+*图 2：ED+MD 宽带消光谷中嵌套 BIC 窄带透射峰及背面截止膜抑制长波的原理示意曲线（左，非实测光谱），以及 HfO₂ Damascene 7 步工艺流程与 0–36 个月三阶段实施路线（右，原文第四、七节）。*
 
 **参考工作**：Zheng et al., "Planar narrow-band-pass filter based on Si resonant metasurface," arXiv:2012.10667 (2020)
 
@@ -100,6 +109,12 @@ summary: "深挖超表面窄带滤波路线，论证Mie共振谷加BIC透射峰�
 ## 三、材料选择深度分析
 
 ### 3.1 DUV 超表面可用材料对比
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-222nm-metasurface-deep-dive/fig01_duv_materials_bandgap.png" alt="图1 DUV 超表面候选材料带隙与折射率对比及超表面加截止膜混合架构" />
+</div>
+
+*图 1：DUV 超表面候选材料的带隙波长 $\lambda_g$ 与 $n$@222 nm 分布（左，原文 3.1 节真实参数）及推荐的“HfO₂ 超表面 + 背面多层截止膜”混合架构剖面示意（右，原文 5.1 节）。*
 
 | 材料 | n @222nm | k @222nm | Eg (eV) | 带隙波长 (nm) | 加工性 | 评价 |
 |------|---------|---------|---------|-------------|--------|------|

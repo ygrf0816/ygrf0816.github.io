@@ -9,6 +9,7 @@ tags: [CAD 生成, 机器学习设计]
 keywords: [SVG矢量图, seq2seq, 软目标分布, DeepCAD]
 series: cad-generation
 series_order: 2
+cover: /assets/posts_figs/paper-reading-drawing2cad/fig01_drawing2cad_architecture.png
 summary: "以矢量工程图替代栅格输入，序列到序列网络直接生成参数化CAD指令序列，配软目标分布损失降低几何误差。"
 ---
 
@@ -87,6 +88,12 @@ SVG 绘图过程与 CAD 建模过程**在形式上同构**：两者都是"参数
 - **Argument Decoder** 生成参数向量 p̂ᵢ = [x, y, α, f, r, θ, γ, p_x, p_y, p_s, s, e₁, e₂, b, μ]（15 维）；
 - **命令引导生成（command-guided）**: 将 Command Decoder 的输出**加到** Argument Decoder 的输出上，把命令语义注入参数生成，保证参数与命令类型上下文一致。
 
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-drawing2cad/fig01_drawing2cad_architecture.png" alt="图1 Drawing2CAD 四阶段序列到序列架构与软目标分布损失示意图" />
+</div>
+
+*图 1（示意图）：Drawing2CAD 四阶段 seq2seq 网络架构（拼接式嵌入融合 + 4 层 Transformer 编码器 + 命令引导双解码器）、CAD-VGDrawing 数据集构建管线，以及软目标分布损失（α=2.0, tolerance=3）与硬 one-hot 标签的对比曲线。*
+
 ### 2.5 软目标分布损失（Soft Target Distribution Loss）
 - 总损失 = 命令损失 L_cmd + 参数损失 L_args；
 - **动机**: CAD 参数本身容忍微小变化而不破坏设计意图，硬 one-hot 分类过于苛刻；
@@ -140,6 +147,12 @@ SVG 绘图过程与 CAD 建模过程**在形式上同构**：两者都是"参数
 
 - 4x 配置下全面最优；1x 时 MCD 略高（12.10 vs 11.52），但 IR 显著更低（CD 只对成功生成的模型计算，需联合解读）；
 - 定性对比：优于传统规则法 **Photo2CAD**（OpenCV 提特征+布尔运算），后者对复杂几何失效。
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-drawing2cad/fig02_drawing2cad_benchmark.png" alt="图2 Drawing2CAD 矢量与栅格输入四维基准指标对比" />
+</div>
+
+*图 2（数据图）：1× 等轴测、3× 正交与 4× 组合视图配置下，DeepCAD-raster、DeepCAD-vector 与 Drawing2CAD 在命令准确率（ACC_cmd）、参数准确率（ACC_param）、无效率（IR）与平均倒角距离（MCD）四项指标上的对比（数据源自论文 Table 1 与 Table 2）。*
 
 ### 3.4 消融实验（Table 3）
 逐步加入：双解码器 → 软目标损失 → 命令引导 → 拼接式嵌入。

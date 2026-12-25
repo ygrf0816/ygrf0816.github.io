@@ -9,6 +9,7 @@ tags: [CAD 生成, 机器学习设计]
 keywords: [三视图, SFT, Fusion 360, 强化学习]
 series: cad-generation
 series_order: 3
+cover: /assets/posts_figs/paper-reading-ortho2cad/fig01_ortho2cad_architecture.png
 summary: "用VLM从正交工程图生成可编辑参数化CAD，走监督微调与强化学习双路线，弥补栅格工程图无法脚本化访问的缺口。"
 ---
 
@@ -71,6 +72,12 @@ summary: "用VLM从正交工程图生成可编辑参数化CAD，走监督微调�
 - **初始化**: 从 DeepCAD SFT 模型出发（代码可执行率高 → RL 训练快而稳）；
 - **超参**: 2 epochs，lr=1e-6，有效 batch 64，G=8；视觉塔冻结；4×H100 约 **100 小时**；评估同样 100 样本子集。
 
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-ortho2cad/fig01_ortho2cad_architecture.png" alt="图1 Ortho2CAD SFT 与 RL 双路线系统架构示意图" />
+</div>
+
+*图 1（示意图）：Ortho2CAD 数据生成管线（pythonOCC 第一角投影三视图 + 虚线隐藏线 + 3 个包围盒尺寸）、Qwen3-VL-8B 推理流程，以及监督微调（DeepCAD + GenCAD-Code）与几何反馈强化学习（Fusion 360 + Dr. GRPO 序列级更新）双训练路线。*
+
 ### 2.4 评估指标
 - **Valid Codes**: 生成代码语法有效且能执行出实体的比例（无效输出 IoU 记 0）；
 - **IoU**: 执行实体与 GT STEP 的平均交并比。
@@ -114,6 +121,12 @@ summary: "用VLM从正交工程图生成可编辑参数化CAD，走监督微调�
 - **跨域迁移现象关键**：DeepCAD SFT 模型直接在 Fusion 360 上代码有效率仍 96%，但 IoU 掉到 0.37——**学会了语法、没对齐几何分布**，恰是 RL 的理想起点；
 - RL 后：100% 有效 + IoU 0.5601，相对最强基线 GPT-5.2 **+8.1%**；证明"可执行几何反馈"无需 GT 代码即可适配新数据分布；
 - 定性对比 GPT-5.2：GPT 代码更"干净"（有注释、变量名更好），但不转化为更好的几何；失败案例共性：**薄片类复杂几何 IoU 最低**；DeepCAD 最差案例中代码可执行但操作未围成封闭体积。
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-ortho2cad/fig02_ortho2cad_benchmark.png" alt="图2 Ortho2CAD 在 DeepCAD SFT 与 Fusion 360 RL 测试集上的基准对比" />
+</div>
+
+*图 2（数据图）：（a）DeepCAD 测试子集上各零样本 VLM、CAD-Coder 与 Ortho2CAD (SFT) 的 IoU 与代码有效率对比（Table 3）；（b）Fusion 360 跨域测试子集上 RL 几何反馈前后对比，展示从“语法学会（Valid 96%）但几何失配（IoU 0.370）”到 100% / 0.560 的跃升（Table 4）。*
 
 ### 3.4 局限与未来方向
 1. 无代码监督场景（如 ABC 数据集）IoU 仍有很大提升空间；操作类型仅 sketch+extrude；

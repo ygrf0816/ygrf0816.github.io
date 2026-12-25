@@ -9,6 +9,8 @@ tags: [机器学习设计, 超表面与超材料]
 keywords: [非局域超表面, 准BIC, 品质因子Q, 伴随法, 拓扑优化, Neuroshaper, 神经水平集, 逆设计]
 summary: "非 BIC 方向视角精读 Nano Letters 2026（并联动精读 Neuroshaper 原论文 npj Comput. Mater. 2025）：从物理直觉讲透 BIC/准 BIC 与 Q 值，完整梳理两阶段核心算法流程，拆解“近场单点探针 + 洛伦兹互易伴随梯度 + 双曲正切投影”与“多分辨率哈希查找表 + 小 MLP 神经水平集”的底层细节。"
 cover: /assets/posts_figs/paper-reading-freeform-mode-engineered-metasurfaces/figS3.png
+series: ml-metasurface-design
+series_order: 6
 ---
 
 # [论文阅读] 自由形状模式工程超表面：近场伴随拓扑优化与 Neuroshaper 边界精修

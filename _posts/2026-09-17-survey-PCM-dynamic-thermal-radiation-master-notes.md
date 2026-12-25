@@ -8,6 +8,9 @@ type: 专题综述
 tags: [相变材料, 热辐射调控]
 keywords: [VO₂, GST, 发射率, 辐射制冷]
 summary: "精读动态热辐射综述并延伸八个AI研究方向，梳理锰氧化物、VO₂、GST机理，给出掺杂与逆向设计落地路线。"
+series: pcm-thermal-radiation
+series_order: 9
+cover: /assets/posts_figs/survey-pcm-dynamic-thermal-radiation/fig01_pcm_families_comparison.png
 ---
 
 # [专题综述] 相变材料驱动的动态热辐射：综述精读与延伸研究地图
@@ -859,6 +862,12 @@ GST 因**可逆、可重复**的相变特性受关注，最常用组分为 **Ge�
 
 ## 2.4 三者横向对比（Table 1 原文）
 
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-pcm-dynamic-thermal-radiation/fig01_pcm_families_comparison.png" alt="图1 相变材料家族调控矩阵与 W:VO₂ 跨工艺降 Tc 效率差异" />
+</div>
+
+*图 1（对比汇总）：(a) 附录 A 整理的 W 掺杂 VO₂ 在不同制备工艺路线下的 T_c 降幅效率（5.2–74.2 °C/at% W，相差 14 倍）；(b) 三大主流（AMnO₃、VO₂、GST）与三种新兴（IST、Sb₂S₃、GeTe）相变材料的相变特性、调控维度与调制能力概览。*
+
 | 名称 | MIT 温度 | 调制能力 | 稳定性 | 主要应用领域 |
 |------|---------|---------|--------|-------------|
 | **AMnO₃** | **可调（tunable）** | 低（Δε < 0.7） | **高** | 航天热管理 |
@@ -889,6 +898,12 @@ GST 因**可逆、可重复**的相变特性受关注，最常用组分为 **Ge�
 ---
 
 # 第 3 章 结构增强机理与三类设计范式
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-pcm-dynamic-thermal-radiation/fig02_dynamic_thermal_radiation_panorama.png" alt="图2 动态热辐射调控波段全景、结构增强范式与热稳定判据" />
+</div>
+
+*图 2（全景示意）：(a) 0.3–25 μm 光谱波段分工（太阳辐射低 α_sol 与 8–13 μm 大气窗口动态发射率 ε(T)），标示人体热辐射峰值 9.4 μm（310 K）与 SiO₂ Berreman/ENZ 声子共振（~9.8 μm）；(b) 掺杂、多层膜/F–P 腔与超材料三类结构增强范式的典型 Δε 区间，以及 PDTE 负反馈与 NDTE 正反馈热稳定判据。*
 
 > 本章对应原文第 4 章，是全文知识密度最高的部分。
 
@@ -922,6 +937,12 @@ GST 因**可逆、可重复**的相变特性受关注，最常用组分为 **Ge�
 | Chen [186] | 掺杂 | Δε ≈ 0.4 | 高温固相反应 | 航天器热系统 | La₀.₇Ca₀.₃₋ₓKₓMnO₃，90–100 °C |
 
 > **评价范式的重要转变（文中原话）**：Δε 的数值**不再是衡量热辐射性能的唯一标准**，需转向**综合平衡（comprehensive equilibrium）**。
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-pcm-dynamic-thermal-radiation/fig03_key_devices_benchmark.png" alt="图3 综述 Table 2 及附录 A 代表性动态热辐射器件性能基准" />
+</div>
+
+*图 3（基准对比）：(a) 综述 Table 2 与附录 A 代表性器件按材料家族分组的 Δε 横向对比；(b) 同时报道太阳吸收率 α_sol 与 Δε 的代表性器件权衡散点图，凸显从追求单一 Δε 转向“低 α_sol + 高 Δε + 可制造性”综合平衡的趋势。*
 
 ## 3.2 三种增强机理
 

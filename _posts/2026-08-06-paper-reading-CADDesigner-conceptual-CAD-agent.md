@@ -9,6 +9,7 @@ tags: [CAD 生成, 机器学习设计]
 keywords: [ReAct智能体, ECIP, SimpleCADAPI, RAG]
 series: cad-generation
 series_order: 4
+cover: /assets/posts_figs/paper-reading-caddesigner/fig01_caddesigner_architecture.png
 summary: "不训练模型，用ReAct智能体与知识库约束生成CadQuery代码，提出LLM友好的ECIP范式实现概念CAD迭代纠错。"
 ---
 
@@ -90,6 +91,12 @@ $$S_1 = g_1(S_0, p_1),\ S_2 = g_2(S_1, p_2),\ \dots,\ S_n = g_n(S_{n-1}, p_n)$$
 - **构建**：规则管线从源码注解和 docstring 自动抽取，统一 Markdown 模板（二级标题分块）；
 - **检索**：语义友好分块（按 `##` 边界）+ 锚点关键词（如 `[chamfer_rsolid, purpose, chamfer, edge, transition]`）；RAGFlow 实现，bge-large-zh-v1.5 嵌入，向量相似度 0.6 / 关键词 0.4 混合打分，top-k=3。
 
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-caddesigner/fig01_caddesigner_architecture.png" alt="图1 CADDesigner 零训练 ReAct 智能体闭环与 ECIP 范式示意图" />
+</div>
+
+*图 1（示意图）：CADDesigner ReAct 核心工具链闭环（T1 需求细化、T2 代码生成、T3 命令执行、T4 视觉反馈与 P=0 迭代修正）、RAGFlow 知识库混合检索与 SketchPad 辅助缓存机制，以及底部 ECIP（SimpleCADAPI）LLM 友好设计三件套。*
+
 ---
 
 ## 四、实验
@@ -155,6 +162,12 @@ build123d 一次成功率最高、最快，但几何精度最差——"能跑 �
 | **CADDesigner** | **0.2769** | **0.1097** | **0.4347** | **100%** |
 
 cadrille 的教训很典型：SUC 98.2% 但 IoU 仅 0.027——生成语法有效却语义无关的模型（从专家级指令到抽象指令泛化失败）。图像输入对比（Fig. 8）：CADDesigner 支持 revolve/pattern 等高级操作，对旋转体与重复结构明显优于只会 extrusion 的 cadrille。
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-caddesigner/fig02_caddesigner_benchmark.png" alt="图2 CADDesigner 表示范式对比、方法对比与工具/模态消融实验" />
+</div>
+
+*图 2（数据图）：（a）同一智能体框架下 ECIP、CadQuery 与 build123d 表示范式对比（Table 5，200 模型）；（b）抽象文本输入下与已有 Text-to-CAD 方法对比（Table 6，1K 模型），凸显“语法有效 ≠ 语义正确”；（c）工具组件与输入模态消融对 IoU 的影响（Table 3）。*
 
 ### 4.5 局限性（作者自述）
 1. 端到端延迟不可忽视（T2 主导），交互场景体验受限；

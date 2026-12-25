@@ -8,6 +8,9 @@ type: 原理学习
 tags: [椭偏测量, 光学常数反演]
 keywords: [琼斯矩阵, Psi/Delta, 傅里叶展开, RAE, RPE]
 summary: "推导旋转检偏器椭偏仪原理，详解由强度信号经琼斯矩阵与傅里叶展开提取Psi、Delta，并对比各型椭偏仪与完整测量流程。"
+series: nk-ellipsometry-deep
+series_order: 1
+cover: /assets/posts_figs/rotate-ellipsometry-learning/fig01_rae_optical_path_and_flow.png
 ---
 
 # 旋转检偏器型椭偏仪的测量原理
@@ -153,6 +156,12 @@ $$
 ## 旋转检偏器椭偏仪（RAE）的物理原理与推导
 
 ### 5.1 光路结构
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/rotate-ellipsometry-learning/fig01_rae_optical_path_and_flow.png" alt="图1 旋转检偏器椭偏仪RAE光路结构与完整解调反演流程" />
+</div>
+
+*图 1（光路与流程图）：典型反射型旋转检偏器椭偏仪（RAE）光路结构及从时序强度 $I(t)$ 到薄膜参数 $(n, k, d)$ 的六步解调反演流程。*
 
 RAE 的典型光路（反射型）：
 
@@ -310,6 +319,12 @@ $$
 $$
 
 ### 5.4 傅里叶展开提取 Ψ 和 Δ
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/rotate-ellipsometry-learning/fig02_rae_intensity_and_ambiguity.png" alt="图2 RAE调制光强曲线与相位差符号不定性示意" />
+</div>
+
+*图 2（理论模拟图）：（a）按式 $I(A)=I_0[1+\alpha\cos 2A+\beta\sin 2A]$ 数值模拟示意的三组典型 $(\Psi,\Delta)$ 调制强度曲线（周期 $180^\circ$，对应 $2\omega$ 调制）；（b）单独使用 RAE 时 $\cos\Delta$ 在 $\Delta$ 与 $360^\circ-\Delta$ 处的符号不定性示意。*
 
 #### 强度是 $2A$ 的周期函数
 

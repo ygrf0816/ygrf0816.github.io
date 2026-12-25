@@ -8,6 +8,9 @@ type: 专题调研
 tags: [光学常数反演, 光谱表征]
 keywords: [Swanepoel, 包络法, CMA-ES, BaF₂, HfO₂]
 summary: "系统梳理仅用R、T光谱反演薄膜n、k、d参数的方法，涵盖解析包络、优化拟合、深度学习等路线，并给出推荐研究流程。"
+series: nk-ellipsometry-deep
+series_order: 9
+cover: /assets/posts_figs/survey-rt-inversion-transparent-film/fig01_swanepoel_and_pipeline.png
 ---
 
 # [专题调研] 仅用 R/T 曲线反演透明介质薄膜光学常数 (n, k, d) 研究综述
@@ -56,6 +59,12 @@ $$M = \begin{pmatrix} \cos\delta & -\frac{i\sin\delta}{\tilde{n}} \\ -i\tilde{n}
 ### 2.1 解析/半解析方法
 
 #### 2.1.1 Swanepoel 包络法（1983）
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-rt-inversion-transparent-film/fig01_swanepoel_and_pipeline.png" alt="图1 Swanepoel上下包络法原理与透明薄膜RT反演推荐工作流" />
+</div>
+
+*图 1（原理与流程图）：（a）按 TMM 公式数值模拟示意的 Swanepoel 上下包络 $T_M(\lambda)/T_m(\lambda)$ 与相邻干涉极值（$n_f\approx 2.02, d=620\text{ nm}, n_s=1.46$）；（b）透明介质薄膜 R/T 反演七步推荐工作流。*
 
 **来源**：R. Swanepoel, *Journal of Physics E: Scientific Instruments*, 16, 1214 (1983)  
 **适用范围**：弱吸收薄膜（k 很小）、仅需 T(λ) 谱  
@@ -353,6 +362,12 @@ $$n(\omega) - 1 = \frac{2}{\pi} \mathcal{P}\int_0^\infty \frac{\omega' k(\omega'
 ---
 
 ## 五、仅用 T(λ) vs. 同时用 R(λ)+T(λ) 的比较
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-rt-inversion-transparent-film/fig02_materials_and_rt_comparison.png" alt="图2 目标透明介质材料光学常数对比与T vs R+T精度对比" />
+</div>
+
+*图 2（数据对比图）：（a）综述涵盖的 5 种目标透明介质材料（$\mathrm{CaF}_2$、$\mathrm{SiO}_2$、$\mathrm{BaF}_2$、$\mathrm{CeF}_3$、$\mathrm{HfO}_2$）在 500 nm 处的可见光折射率与透明波段；（b）仅用 $T(\lambda)$ 与联合使用 $R(\lambda)+T(\lambda)$ 的典型反演相对误差区间对比（对数坐标）。*
 
 | 比较维度 | 仅 T(λ) | R(λ) + T(λ) 同时使用 |
 |---------|---------|---------------------|

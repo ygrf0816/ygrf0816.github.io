@@ -9,6 +9,8 @@ tags: [超表面与超材料, 等离激元]
 keywords: [超表面, V形天线, 相位梯度, 广义斯涅尔定律, 负折射, 四分之一波片]
 summary: "先回答“超表面凭什么能把光折到任意方向”：传统元件靠传播累积相位，超表面靠在界面上直接写入相位突变。再用金属 V 形天线的两个正交本征模说明一个亚波长单元如何覆盖 0–2π，由此推出广义斯涅尔定律、读出负折射与负反射；最后把常规波片的双折射讲透，再拆开超表面四分之一波片的双子阵列设计。"
 cover: /assets/posts_figs/course-metasurface-generalized-snell/fig02_phase_gradient.png
+series: nanophotonics-course
+series_order: 5
 ---
 
 # [课程笔记] 超表面（一）：V 形天线、广义斯涅尔定律与超薄波片
@@ -17,8 +19,8 @@ cover: /assets/posts_figs/course-metasurface-generalized-snell/fig02_phase_gradi
 
 > **读这篇之前，最好先有两样东西**
 >
-> 1. **相位、波矢、倏逝波**——见《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§6。本文第 4 节的推导只用到“同一条波前上相位相等”这一条。
-> 2. **单个金属纳米颗粒的共振**——见《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§5、§7。V 形天线的两臂就是两个互相倾斜的偶极天线，每一个都在用自己的共振“改写”散射光的相位。
+> 1. **相位、波矢、倏逝波**——见《[预备知识](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§6。本文第 4 节的推导只用到“同一条波前上相位相等”这一条。
+> 2. **单个金属纳米颗粒的共振**——见《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§5、§7。V 形天线的两臂就是两个互相倾斜的偶极天线，每一个都在用自己的共振“改写”散射光的相位。
 >
 > 如果只记得一句话，请记住这句：**相位不是只有“走一段路”才能积累，在界面上也可以一次性跳过去。**
 
@@ -600,13 +602,13 @@ $\delta=\pi/2$ 只保证两个分量正交，还要保证等幅才能合成圆�
 
 | 内容 | 在哪篇 |
 |---|---|
-| 单个金属纳米颗粒的共振、Fröhlich 条件 | 《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§5–§7 |
-| 偶极辐射、截面、尺寸修正 | 《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》§8–§9 |
-| 精确解（多极、Mie 系数） | 《[米氏理论](/Learning/2026/11/17/course-Mie-theory.html)》 |
-| 传播型 SPP、棱镜/光栅耦合 | 《[SPPs 笔记](/Learning/2026/10/27/course-SPP-plasmonics.html)》 |
-| 相位、波矢、倏逝波、边界条件 | 《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§5、§6 |
-| **第二讲：平面透镜的相位公式、涡旋、圆偏振二色性** | 《[超表面（二）](/Learning/2026/12/01/course-metasurface-planar-optics.html)》 |
+| 单个金属纳米颗粒的共振、Fröhlich 条件 | 《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§5–§7 |
+| 偶极辐射、截面、尺寸修正 | 《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§8–§9 |
+| 精确解（多极、Mie 系数） | 《[米氏理论](/learning/2026/11/17/course-Mie-theory.html)》 |
+| 传播型 SPP、棱镜/光栅耦合 | 《[SPPs 笔记](/learning/2026/10/27/course-SPP-plasmonics.html)》 |
+| 相位、波矢、倏逝波、边界条件 | 《[预备知识](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§5、§6 |
+| **第二讲：平面透镜的相位公式、涡旋、圆偏振二色性** | 《[超表面（二）](/learning/2026/12/01/course-metasurface-planar-optics.html)》 |
 
 ---
 
-> **下一篇**：《[超表面（二）：平面透镜、涡旋光束与圆偏振二色性](/Learning/2026/12/01/course-metasurface-planar-optics.html)》——把这一篇的相位分布落到具体器件上，并给出超透镜的完整相位公式。
+> **下一篇**：《[超表面（二）：平面透镜、涡旋光束与圆偏振二色性](/learning/2026/12/01/course-metasurface-planar-optics.html)》——把这一篇的相位分布落到具体器件上，并给出超透镜的完整相位公式。

@@ -9,13 +9,15 @@ tags: [等离激元, 色散模型]
 keywords: [Drude模型, ATR棱镜, 光栅耦合, 亚波长光刻, 偏振调控, Superlens]
 summary: "系统推导Drude模型与单界面SPP色散关系，覆盖动量失配的三种激发方式；后两讲的光刻部分补齐了腔长/波长/光栅厚度/偏振四个调谐旋钮的定量规律，以及Superlens用成像做亚衍射曝光的机制。"
 cover: /assets/posts_figs/course-SPP-plasmonics/fig01_geometry.png
+series: nanophotonics-course
+series_order: 2
 ---
 
 # [课程笔记] 表面等离激元极化激元（SPPs）：从 Drude 模型到亚波长光刻
 
-> **一句话概括**：把 SPPs 从"金属为什么能用麦克斯韦方程描述"一路推到"棱镜/光栅怎么激发、怎么用 SPP 做亚波长光刻"，并补齐了课件里被跳过的代数步骤。主线是：Drude 模型 → 单界面色散关系 → 动量失配与三种激发方式 → SPP 干涉光刻的调谐自由度 → 二维偏振调控 → Superlens 成像光刻。局域型 LSP 已拆成独立笔记《[局域表面等离激元（LSP）](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》。
+> **一句话概括**：把 SPPs 从"金属为什么能用麦克斯韦方程描述"一路推到"棱镜/光栅怎么激发、怎么用 SPP 做亚波长光刻"，并补齐了课件里被跳过的代数步骤。主线是：Drude 模型 → 单界面色散关系 → 动量失配与三种激发方式 → SPP 干涉光刻的调谐自由度 → 二维偏振调控 → Superlens 成像光刻。局域型 LSP 已拆成独立笔记《[局域表面等离激元（LSP）](/learning/2026/11/10/course-LSP-localized-plasmon.html)》。
 
-> **读前提示**：这是三份笔记里最基础的一份，从波矢讲到耦合方式。如果"波矢为什么必须守恒""倏逝波是什么"这两句还发虚，先看《[预备知识](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§4、§6——本文第 1、8 节默认你知道这些。
+> **读前提示**：这是三份笔记里最基础的一份，从波矢讲到耦合方式。如果"波矢为什么必须守恒""倏逝波是什么"这两句还发虚，先看《[预备知识](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》§2、§4、§6——本文第 1、8 节默认你知道这些。
 
 ---
 
@@ -28,7 +30,7 @@ cover: /assets/posts_figs/course-SPP-plasmonics/fig01_geometry.png
 | **参考教材** | Maier, *Plasmonics: Fundamentals and Applications*, Springer, 2007（课件公式编号 = 教材编号去掉章号） |
 | **内容主线** | Drude 模型 → 单界面 SPP 色散 → 棱镜/光栅/近场激发 → SPP 干涉光刻（一维→二维）→ Superlens 成像光刻 |
 | **配套图** | 16 张按公式重绘的示意图/计算图 + 17 张课件原片 |
-| **配套笔记** | 《[局域表面等离激元（LSP）：准静态近似与 Fröhlich 条件](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》 |
+| **配套笔记** | 《[局域表面等离激元（LSP）：准静态近似与 Fröhlich 条件](/learning/2026/11/10/course-LSP-localized-plasmon.html)》 |
 
 ---
 
@@ -546,7 +548,7 @@ $$
 
 界面 $z=0$ 处，切向 $\mathbf{E}$ 和切向 $\mathbf{H}$ 连续；在无自由表面电荷/电流时，法向 $\mathbf{D}$ 连续。
 
-> **这三个条件不是本文特有的**，任何界面上都成立，来源见[预备知识 §5](/Learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)。它们的作用只有一个：把界面两侧的通解"缝"起来，从而定出 $\beta$。**整篇笔记里所有"联立求解"的地方，用的都是这三条。**
+> **这三个条件不是本文特有的**，任何界面上都成立，来源见[预备知识 §5](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)。它们的作用只有一个：把界面两侧的通解"缝"起来，从而定出 $\beta$。**整篇笔记里所有"联立求解"的地方，用的都是这三条。**
 
 对 TM 模：
 
@@ -1081,7 +1083,7 @@ $$
 
 ## 12. 分界线：传播型与局域型
 
-> 这一节只画界线，不做推导。局域型的完整内容（准静态近似、拉普拉斯方程、Fröhlich 条件、极化率、场增强）已经独立成篇，见《[局域表面等离激元（LSP）](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》。
+> 这一节只画界线，不做推导。局域型的完整内容（准静态近似、拉普拉斯方程、Fröhlich 条件、极化率、场增强）已经独立成篇，见《[局域表面等离激元（LSP）](/learning/2026/11/10/course-LSP-localized-plasmon.html)》。
 
 ### 12.1 一句话分界
 
@@ -1777,7 +1779,7 @@ $$
 - **SPP**：界面是无限大的、平移不变的，$k_x$ 必须严格守恒，而 $\beta>k_0\sqrt{\varepsilon_2}$ 是色散关系钉死的。自由空间光的 $k_x\le k_0$ 永远够不到，所以必须外接棱镜/光栅（第 9、10 节）来补。
 - **LSP**：颗粒尺寸 $a\ll\lambda$，**平移对称性被破坏**。空间上被限制在 $a$ 内的场，按傅里叶（不确定性）关系必然含有 $\sim1/a\gg k_0$ 的波矢分量。换句话说，**颗粒的几何本身就是一台动量补偿器**，光一照就匹配上了。
 
-这也顺带解释了二者的"调谐旋钮"为什么不同：SPP 靠材料色散 $\varepsilon(\omega)$，LSP 靠形状、尺寸、周围介质的 $\varepsilon_m$（Fröhlich 条件 $\mathrm{Re}\,\varepsilon=-2\varepsilon_m$）。后者的完整推导见《[LSP 笔记](/Learning/2026/11/10/course-LSP-localized-plasmon.html)》第 5–9 节。
+这也顺带解释了二者的"调谐旋钮"为什么不同：SPP 靠材料色散 $\varepsilon(\omega)$，LSP 靠形状、尺寸、周围介质的 $\varepsilon_m$（Fröhlich 条件 $\mathrm{Re}\,\varepsilon=-2\varepsilon_m$）。后者的完整推导见《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》第 5–9 节。
 
 **9. 对称掩模下 45° 线偏振和圆偏振为什么给出不同的点阵？**
 

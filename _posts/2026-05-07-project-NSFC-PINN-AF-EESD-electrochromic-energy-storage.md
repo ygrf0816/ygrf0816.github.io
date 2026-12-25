@@ -8,6 +8,7 @@ type: 项目研究
 tags: [机器学习设计, 光伏与能源器件, 科研工作流]
 keywords: [PINN, WO₃, MoOHCF, EESD, 电致变色]
 summary: "阅读国自然申请书，梳理用PINN三步法实现全季候四模态电致变色储能器件的逆向设计与性能预测，并分析变色储能调温三功能耦合机理。"
+cover: /assets/posts_figs/project-nsfc-pinn-af-eesd/fig01_af_eesd_architecture_modes.png
 ---
 
 # [项目研究] 国自然申请书阅读笔记：PINN 驱动 WO₃/MoOHCF 全季候变色储能器件
@@ -151,6 +152,12 @@ EESD 在 ECD 的基础上，将电致变色层**同时作为电池电极**，因
 - **三端口驱动**（本项目创新点）：WO₃ 端口、MoOHCF 端口、共同端口，实现三端独立/协同驱动。
 
 #### 0.3.3 AF-EESD（本项目）的三端口架构
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/project-nsfc-pinn-af-eesd/fig01_af_eesd_architecture_modes.png" alt="图1 三端口 AF-EESD 器件剖面架构与全季候四模态光谱调控矩阵" />
+</div>
+
+*图 1（示意图）：三端口 AF-EESD 器件剖面结构（左）及 VIS/NIR/MIR 三波段在 Bright/Cool/Warm/Dark 四模态下的协同调控矩阵（右，原理示意）。*
 
 ```
         端口1 (V_WO3)
@@ -360,6 +367,12 @@ PINN 的核心优势：
 ---
 
 ## 三、PINN 三步走流程（核心工程应用路径）
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/project-nsfc-pinn-af-eesd/fig02_pinn_three_step_roadmap.png" alt="图2 PINN 三步走物理约束闭环研发与多目标逆向设计路线图" />
+</div>
+
+*图 2（流程图）：“PINN 三步走”闭环研发路径——可行域裁剪、锚点数据集与代理引擎、不确定性驱动主动学习与 NSGA-II/CBO 约束反向生成，结合原位联用实验反馈迭代。*
 
 本项目提出 **"PINN 三步走"** 的物理场约束智能研发流程：
 

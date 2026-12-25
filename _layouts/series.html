@@ -1,0 +1,83 @@
+---
+layout: default
+---
+<div class="series-page wrap-wide">
+  <header class="series-header">
+    <h1 class="series-page-title">{{ page.title | default: "专题地图" | escape }}</h1>
+    <p class="series-page-desc">按研究主线与阅读序列整理站点文章，方便系统学习与快速回查。</p>
+  </header>
+
+  <nav class="series-anchor-grid" aria-label="专题快速跳转">
+    {%- for s in site.data.series -%}
+      {%- assign sp = site.posts | where: "series", s.slug | sort: "series_order" -%}
+      <a class="series-anchor-card" href="#{{ s.slug }}" style="--series-color: {{ s.color }};">
+        <span class="sac-top">
+          <span class="sac-dot" aria-hidden="true"></span>
+          <span class="sac-count">{{ sp.size }} 篇</span>
+        </span>
+        <span class="sac-name">{{ s.name | escape }}</span>
+        <span class="sac-desc">{{ s.desc | escape }}</span>
+      </a>
+    {%- endfor -%}
+  </nav>
+
+  <div class="series-sections">
+    {%- for s in site.data.series -%}
+      {%- assign sp = site.posts | where: "series", s.slug | sort: "series_order" -%}
+      <section class="series-section" id="{{ s.slug }}" style="--series-color: {{ s.color }};" aria-labelledby="heading-{{ s.slug }}">
+        <header class="series-section-head">
+          <div class="ssh-title-row">
+            <span class="ssh-bar" aria-hidden="true"></span>
+            <h2 id="heading-{{ s.slug }}" class="ssh-title">{{ s.name | escape }}</h2>
+            <span class="ssh-count">共 {{ sp.size }} 篇</span>
+          </div>
+          <p class="ssh-desc">{{ s.desc | escape }}</p>
+        </header>
+
+        {%- if sp.size > 0 -%}
+          <ol class="series-list">
+            {%- for p in sp -%}
+              {%- capture p_title -%}{% include post-title.html title=p.title %}{%- endcapture -%}
+              {%- assign p_order = p.series_order | default: forloop.index -%}
+              <li class="series-item">
+                <a class="series-item-link" href="{{ p.url | relative_url }}">
+                  <span class="si-index">{{ p_order | prepend: '0' | slice: -2, 2 }}</span>
+                  <span class="si-main">
+                    <span class="si-title-row">
+                      {%- if p.type -%}
+                        <span class="badge badge-type si-badge">{{ p.type }}</span>
+                      {%- endif -%}
+                      <span class="si-title">{{ p_title | escape }}</span>
+                    </span>
+                    {%- if p.summary -%}
+                      <span class="si-summary">{{ p.summary | strip_html | truncate: 120 }}</span>
+                    {%- endif -%}
+                  </span>
+                  <time class="si-date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y-%m-%d" }}</time>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- else -%}
+          <p class="series-empty">该专题文章正在整理中。</p>
+        {%- endif -%}
+      </section>
+    {%- endfor -%}
+  </div>
+
+  {%- assign standalone_count = 0 -%}
+  {%- for p in site.posts -%}
+    {%- if p.series == nil or p.series == "" -%}
+      {%- assign standalone_count = standalone_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <section class="series-standalone" aria-labelledby="standalone-heading">
+    <h2 id="standalone-heading">其他独立文章</h2>
+    <p>站点另有 <strong>{{ standalone_count }}</strong> 篇独立笔记、实验记录与随笔未归入上述专题，可通过归档时间线或全文搜索查阅。</p>
+    <div class="series-standalone-actions">
+      <a class="series-btn series-btn-primary" href="{{ "/archive/" | relative_url }}">浏览全部归档</a>
+      <a class="series-btn" href="{{ "/search/" | relative_url }}">前往全文搜索</a>
+    </div>
+  </section>
+</div>

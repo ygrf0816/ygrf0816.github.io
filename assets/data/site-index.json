@@ -1,13 +1,6 @@
 ---
 # 全站索引：由 Liquid 在构建时生成（勿手改，构建会重新生成）
-# 结构见 _plan/CONTRACT.md §4.2；消费方：/assets/js/search.js、/assets/js/graph.js
-#
-# B 代理尚未把 type/tags/keywords/summary/series 写进 _posts 的 front matter，
-# 这里从 _plan/taxa/b{1,2,3,5}.json 按文件名（basename 去扩展名）补全；
-# front matter 已有同名键时优先取 front matter，B 落盘后本文件无需改动。
-#
-# tag.count 由构建后的 _plan/patch_tag_counts.rb 填入（Liquid 单遍无法跨记录计数），
-# 流水线：bundle exec jekyll build && ruby _plan/patch_tag_counts.rb
+# 消费方：/assets/js/search.js、/assets/js/graph.js、/assets/js/theme.js（全局快捷搜索）
 ---
 {
 "generated": "{{ site.time | date: '%Y-%m-%d' }}",
@@ -15,13 +8,11 @@
 {%- for post in site.posts -%}
 {%- assign base = post.path | split: '/' | last -%}
 {%- assign base = base | remove: '.md' | remove: '.markdown' -%}
-{%- comment -%} 在 _plan/taxa 全部批次中查找该文章的标注（B 的 dry-run 输出） {%- endcomment -%}
 {%- assign a = null -%}
 {%- for rec in site.data.taxa.b1.posts -%}{% if rec.file == base %}{% assign a = rec %}{% endif %}{% endfor -%}
 {%- for rec in site.data.taxa.b2.posts -%}{% if rec.file == base %}{% assign a = rec %}{% endif %}{% endfor -%}
 {%- for rec in site.data.taxa.b3.posts -%}{% if rec.file == base %}{% assign a = rec %}{% endif %}{% endfor -%}
 {%- for rec in site.data.taxa.b5.posts -%}{% if rec.file == base %}{% assign a = rec %}{% endif %}{% endfor -%}
-{%- comment -%} 字段优先级：front matter > B 标注 {%- endcomment -%}
 {%- assign ttype  = post.type | default: a.type | default: '随笔' -%}
 {%- assign ttags  = post.tags | default: a.tags | default: '' -%}
 {%- assign tkeys  = post.keywords | default: a.keywords | default: '' -%}
@@ -34,6 +25,7 @@
   "title": {{ post.title | jsonify }},
   "url": {{ post.url | jsonify }},
   "date": "{{ post.date | date: '%Y-%m-%d' }}",
+  "year": "{{ post.date | date: '%Y' }}",
   "ts": {{ post.date | date: '%s' }},
   "cat": {{ post.categories | first | jsonify }},
   "type": {{ ttype | jsonify }},
@@ -49,6 +41,16 @@
   "series": {{ tser | jsonify }},
   "order": {{ torder | default: 0 }},
   "text": {{ ptext | jsonify }}
+  }{%- unless forloop.last %},{% endunless %}
+{%- endfor -%}
+],
+"series": [
+{%- for s in site.data.series -%}
+  {
+  "slug": {{ s.slug | jsonify }},
+  "name": {{ s.name | jsonify }},
+  "color": {{ s.color | jsonify }},
+  "desc": {{ s.desc | jsonify }}
   }{%- unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ],

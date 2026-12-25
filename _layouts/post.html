@@ -77,14 +77,82 @@ layout: default
       </div>
 
       {%- if page.series -%}
-        <p class="series-note">系列：
-          {%- for t in site.data.taxonomy -%}
-            {%- if t.slug == page.series and page.series -%}
-              <a href="{{ "/tags/#" | append: t.slug | relative_url }}">{{ t.name }}</a>
+        {%- assign s_meta = site.data.series | where: "slug", page.series | first -%}
+        {%- assign s_posts = site.posts | where: "series", page.series | sort: "series_order" -%}
+        {%- assign s_total = s_posts.size -%}
+        {%- assign s_idx = 0 -%}
+        {%- assign s_prev = nil -%}
+        {%- assign s_next = nil -%}
+        {%- assign s_found = false -%}
+        {%- for sp in s_posts -%}
+          {%- if s_found and s_next == nil -%}
+            {%- assign s_next = sp -%}
+          {%- endif -%}
+          {%- if sp.url == page.url -%}
+            {%- assign s_idx = forloop.index -%}
+            {%- assign s_found = true -%}
+          {%- elsif s_found == false -%}
+            {%- assign s_prev = sp -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign s_name = s_meta.name | default: page.series -%}
+        {%- assign s_color = s_meta.color | default: "var(--accent)" -%}
+        <section class="series-card" style="--series-color: {{ s_color }};" aria-label="专题系列导航">
+          <div class="series-card-head">
+            <div class="sch-left">
+              <span class="sch-kicker">专题系列</span>
+              <a class="sch-title" href="{{ "/series/#" | append: page.series | relative_url }}">{{ s_name | escape }}</a>
+            </div>
+            {%- if s_total > 0 and s_idx > 0 -%}
+              <span class="sch-pos">第 {{ s_idx }} / {{ s_total }} 篇</span>
+            {%- elsif page.series_order -%}
+              <span class="sch-pos">第 {{ page.series_order }} 篇</span>
             {%- endif -%}
-          {%- endfor -%}
-          {%- if page.series_order -%}（第 {{ page.series_order }} 篇）{%- endif -%}
-        </p>
+          </div>
+          {%- if s_meta.desc -%}
+            <p class="sch-desc">{{ s_meta.desc | escape }}</p>
+          {%- endif -%}
+
+          {%- if s_total > 1 -%}
+            <details class="series-card-toc">
+              <summary>展开同系列全部 {{ s_total }} 篇目录</summary>
+              <ol class="sct-list">
+                {%- for sp in s_posts -%}
+                  {%- capture sp_title -%}{% include post-title.html title=sp.title %}{%- endcapture -%}
+                  <li class="sct-item{% if sp.url == page.url %} is-current{% endif %}">
+                    <a href="{{ sp.url | relative_url }}"{% if sp.url == page.url %} aria-current="page"{% endif %}>
+                      <span class="sct-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                      <span class="sct-title">{{ sp_title | escape }}</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ol>
+            </details>
+          {%- endif -%}
+
+          {%- if s_prev or s_next -%}
+            <div class="series-card-nav">
+              {%- if s_prev -%}
+                {%- capture sp_prev_title -%}{% include post-title.html title=s_prev.title %}{%- endcapture -%}
+                <a class="scn-link prev" href="{{ s_prev.url | relative_url }}">
+                  <span class="scn-label">← 系列上一篇</span>
+                  <span class="scn-title">{{ sp_prev_title | escape }}</span>
+                </a>
+              {%- else -%}
+                <span class="scn-link is-empty" aria-hidden="true"></span>
+              {%- endif -%}
+              {%- if s_next -%}
+                {%- capture sp_next_title -%}{% include post-title.html title=s_next.title %}{%- endcapture -%}
+                <a class="scn-link next" href="{{ s_next.url | relative_url }}">
+                  <span class="scn-label">系列下一篇 →</span>
+                  <span class="scn-title">{{ sp_next_title | escape }}</span>
+                </a>
+              {%- else -%}
+                <span class="scn-link is-empty" aria-hidden="true"></span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </section>
       {%- endif -%}
 
       <nav class="post-nav" aria-label="前后文章">

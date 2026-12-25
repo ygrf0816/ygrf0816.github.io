@@ -9,11 +9,13 @@ tags: [等离激元, 基础]
 keywords: [麦克斯韦方程, 边界条件, 相位匹配, Legendre多项式, Bessel函数, 多极展开, 截面]
 summary: "把 SPP、LSP、Mie 三份笔记里反复出现的概念一次性讲清楚：波与相位、介电函数、麦克斯韦方程的四句话、边界条件为什么连续、波矢守恒与倏逝波、球坐标分离变量、Legendre 与 Bessel 函数的来历、多极展开、截面的定义。不推公式，只讲每样东西在干什么。"
 cover: /assets/posts_figs/course-plasmonics-primer/fig05_evanescent.png
+series: nanophotonics-course
+series_order: 1
 ---
 
 # [基础] 读等离激元笔记之前：那点必要的电磁学与数学
 
-> **这篇是干什么的**：三份课程笔记（[SPP](/Learning/2026/10/27/course-SPP-plasmonics.html)、[LSP](/Learning/2026/11/10/course-LSP-localized-plasmon.html)、[Mie](/Learning/2026/11/17/course-Mie-theory.html)）里反复出现一些词和符号——相位匹配、倏逝波、Legendre 多项式、Bessel 函数、Clausius–Mossotti、截面……这些在教材里都是"显然"的，但对没系统学过电动力学的人是硬墙。这篇把它们一次性讲清楚：**不推导，只讲每样东西是什么、为什么会出现、在笔记里干什么用**。
+> **这篇是干什么的**：三份课程笔记（[SPP](/learning/2026/10/27/course-SPP-plasmonics.html)、[LSP](/learning/2026/11/10/course-LSP-localized-plasmon.html)、[Mie](/learning/2026/11/17/course-Mie-theory.html)）里反复出现一些词和符号——相位匹配、倏逝波、Legendre 多项式、Bessel 函数、Clausius–Mossotti、截面……这些在教材里都是"显然"的，但对没系统学过电动力学的人是硬墙。这篇把它们一次性讲清楚：**不推导，只讲每样东西是什么、为什么会出现、在笔记里干什么用**。
 
 ---
 
@@ -581,9 +583,9 @@ $$
 
 | 顺序 | 笔记 | 前置 | 一句话 |
 | --- | --- | --- | --- |
-| 1 | [SPP](/Learning/2026/10/27/course-SPP-plasmonics.html) | 本篇 §2–§6 | 界面上的传播型波，重点在"动量失配"与"怎么补" |
-| 2 | [LSP](/Learning/2026/11/10/course-LSP-localized-plasmon.html) | 本篇 §3、§5、§7–§9 | 颗粒上的局域共振，重点在"为什么必须是金属"与"尺寸/形状怎么调" |
-| 3 | [Mie](/Learning/2026/11/17/course-Mie-theory.html) | 本篇 §7–§11 | 精确解，重点在"准静态什么时候失效"与"多极怎么登场" |
+| 1 | [SPP](/learning/2026/10/27/course-SPP-plasmonics.html) | 本篇 §2–§6 | 界面上的传播型波，重点在"动量失配"与"怎么补" |
+| 2 | [LSP](/learning/2026/11/10/course-LSP-localized-plasmon.html) | 本篇 §3、§5、§7–§9 | 颗粒上的局域共振，重点在"为什么必须是金属"与"尺寸/形状怎么调" |
+| 3 | [Mie](/learning/2026/11/17/course-Mie-theory.html) | 本篇 §7–§11 | 精确解，重点在"准静态什么时候失效"与"多极怎么登场" |
 
 **如果时间只够读一份**：读 LSP 那份。它的问题最集中（为什么是金属、为什么是这个颜色、为什么尺寸一调峰就动），而且不需要特殊函数。
 

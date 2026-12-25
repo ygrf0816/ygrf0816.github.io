@@ -8,6 +8,9 @@ type: 论文阅读
 tags: [椭偏测量, 机器学习设计]
 keywords: [SUNDIAL, Psi Delta, 残差U模块, 双模块闭环, Au]
 summary: "SUNDIAL用双模块闭环网络离线预训练加在线迭代推理，快速反演Au、TiO2与Si薄膜的n、k与膜厚。"
+series: nk-ellipsometry-deep
+series_order: 2
+cover: /assets/posts_figs/paper-reading-sundial/fig01_sundial_closed_loop.png
 ---
 
 # [论文阅读] Machine Learning Powered Ellipsometry（SUNDIAL）
@@ -104,6 +107,12 @@ $$
 
 ## 四、机器学习模型架构（核心重点）
 
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-sundial/fig01_sundial_closed_loop.png" alt="图1 SUNDIAL双模块闭环架构与两阶段反演流程" />
+</div>
+
+*图 1（架构示意图）：SUNDIAL 双模块闭环架构与“离线预训练 + 在线迭代推理（Algorithm 1）”两阶段反演流程。*
+
 ### 4.1 总体架构：双模块闭环
 
 SUNDIAL 包含两大神经网络模块，构成闭合迭代循环：
@@ -132,8 +141,8 @@ SUNDIAL 包含两大神经网络模块，构成闭合迭代循环：
 ### 4.2 网络数量
 
 SUNDIAL 中共有 **4 个神经网络**：
-- 逆网络（Inverse）for $(\Psi, \Delta)$：$F^{-1}_{\Theta_{I,\Psi\Delta}}$
-- 逆网络（Inverse）for $(R, T)$：$F^{-1}_{\Theta_{I,RT}}$
+- 逆网络（Inverse）for $(\Psi, \Delta)$：$$F^{-1}_{\Theta_{I,\Psi\Delta}}$$
+- 逆网络（Inverse）for $(R, T)$：$$F^{-1}_{\Theta_{I,RT}}$$
 - 正网络（Forward）for $(\Psi, \Delta)$：$F_{\Theta_{F,\Psi\Delta}}$
 - 正网络（Forward）for $(R, T)$：$F_{\Theta_{F,RT}}$
 
@@ -252,6 +261,12 @@ $$n^*, \kappa^*, d^* = \frac{F^{-1}_{\Theta^*_{I,\Psi\Delta}}(\Psi, \Delta) + F^
 ---
 
 ## 六、主要实验结果与结论
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-sundial/fig02_sundial_ablation_and_comparison.png" alt="图2 SUNDIAL验证材料分布、噪声容限与方法对比" />
+</div>
+
+*图 2（数据与对比图）：（a）15 种实测验证材料类别分布与 6,240 条离线模拟数据集划分；（b）原文噪声容限指标（$N_r < 10^{-3}$）与 EP4Model、ANN 预处理及 SUNDIAL 的能力对比。*
 
 ### 6.1 三种典型材料结果（Au、TiO₂、Si）
 

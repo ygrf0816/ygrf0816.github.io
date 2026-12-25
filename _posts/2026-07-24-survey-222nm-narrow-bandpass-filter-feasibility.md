@@ -8,6 +8,9 @@ type: 专题调研
 tags: [光学设计, 超表面与超材料, 光谱表征]
 keywords: [HfO₂, FWHM, 带外截止, 多层介质膜]
 summary: "评估222nm超窄带滤光片指标，论证透射率与半宽不可兼得，推荐多层膜优化加超表面混合路线。"
+series: uv-optics-filter
+series_order: 1
+cover: /assets/posts_figs/survey-222nm-filter-feasibility/fig01_fp_tradeoff_fwhm_tp.png
 ---
 
 # [专题调研] 222 nm 超窄带滤光片可行性调研报告
@@ -39,6 +42,12 @@ summary: "评估222nm超窄带滤光片指标，论证透射率与半宽不可�
 ## 二、路线一：多层介质膜设计
 
 ### 2.1 基本原理
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-222nm-filter-feasibility/fig01_fp_tradeoff_fwhm_tp.png" alt="图1 222 nm 窄带滤光片峰值透过率与 FWHM 权衡及现有产品研究定位" />
+</div>
+
+*图 1：多层介质膜 F-P 腔反射镜对数 $n$ 对 FWHM 与理论 $T_p$ 的权衡关系及 HfO₂ 吸收衰减带（左，原文 2.1 节），以及商业产品与学术报道在 $T_p$–FWHM 空间中的定位对比（右，原文 2.2 与 5.3 节）。*
 
 采用多腔 Fabry-Perot（F-P）干涉结构：
 
@@ -236,6 +245,12 @@ summary: "评估222nm超窄带滤光片指标，论证透射率与半宽不可�
 ---
 
 ## 四、两条路线对比
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/survey-222nm-filter-feasibility/fig02_filter_routes_comparison.png" alt="图2 222 nm 超窄带滤光片可行性矩阵与技术路线综合评估" />
+</div>
+
+*图 2：五组 222 nm 目标指标组合可行性分级（左，原文 5.1 节）及多层介质膜、独立超表面与推荐混合路线的定性维度对比矩阵（右，基于原文第四节映射）。*
 
 | 维度 | 多层介质膜 | 微纳结构/超表面 |
 |------|-----------|----------------|

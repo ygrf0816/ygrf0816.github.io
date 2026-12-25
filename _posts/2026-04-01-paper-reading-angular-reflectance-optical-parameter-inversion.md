@@ -8,6 +8,9 @@ type: 论文阅读
 tags: [光学常数反演, 光谱表征]
 keywords: [角度分辨反射光谱, 等值线交点法, Fresnel系数, MgF₂]
 summary: "用角度分辨反射光谱在n-k平面以等值线交点法联合反演复折射率与膜厚，无需预设色散方程，亚纳米级测厚。"
+series: nk-ellipsometry-deep
+series_order: 5
+cover: /assets/posts_figs/paper-reading-angular-reflectance-inversion/fig01_ars_seven_step_workflow.png
 ---
 
 # [论文阅读] 基于角度分辨反射光谱的薄膜光学参数反演
@@ -69,6 +72,12 @@ summary: "用角度分辨反射光谱在n-k平面以等值线交点法联合反�
 ---
 
 ## 方法原理：七步反演流程
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-angular-reflectance-inversion/fig01_ars_seven_step_workflow.png" alt="图1 角度分辨反射光谱多角度分工与七步反演流程" />
+</div>
+
+*图 1（原理流程图）：角度分辨反射光谱（ARS）5 个入射角分工（共 9 组有效 $R_S, R_P$ 数据）与七步联合反演流程。*
 
 ### 整体流程图
 
@@ -157,6 +166,12 @@ $$f(d) = \frac{|R_S - R_S(d)|}{R_S} + \frac{|R_P - R_P(d)|}{R_S}$$
 ---
 
 ## 数值验证
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/paper-reading-angular-reflectance-inversion/fig02_ars_contour_and_validation.png" alt="图2 n-k平面等值线交点消歧与数值验证结果对比" />
+</div>
+
+*图 2（模拟与结果图）：（a）按 Fresnel 公式数值模拟示意的 $n$-$k$ 平面 S/P 等值线交点消歧（$d=15\text{ nm}, \lambda=250\text{ nm}, \theta=45^\circ$）；（b）原文高吸收 Al 膜（2 nm）与透明 $\mathrm{MgF}_2$ 膜（150 nm）的厚度相对误差与有效波长节点占比。*
 
 ### 实验一：高吸收薄膜 —— 铝膜（Al）
 
