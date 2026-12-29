@@ -1,7 +1,7 @@
 - slug: nanophotonics-course
   name: 纳米光子学课程笔记
   color: "#a21caf"
-  desc: 从电磁预备知识、SPP/LSP、Mie 散射到超表面与 PB 几何相位的完整课程主线
+  desc: 从电磁预备知识、SPP/LSP、Mie 散射到超表面、PB 几何相位、全斯托克斯成像与 BIC 的完整课程主线
 - slug: nk-ellipsometry-deep
   name: 薄膜反演精读与椭偏测量
   color: "#3a5fcd"

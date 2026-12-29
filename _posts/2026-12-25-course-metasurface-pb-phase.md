@@ -29,7 +29,7 @@ series_order: 7
 | **依据** | 课程 PPT（SOOCHOW UNIVERSITY）第五部分 §V（新型材料、全介质 PB 相位、宽带消色差与三维手性螺旋超表面，p.76–131），2026-12-25 整理 |
 | **核心文献** | Pancharatnam (*Proc. Indian Acad. Sci. A* 1956)；Berry (*J. Mod. Opt.* 1987)；West *et al.* (*Laser Photonics Rev.* 2010)；Lin *et al.* (*Science* 2014)；Wang *et al.* (*Nat. Commun.* 2017)；Yang, Chen, Nelson & Zhan (*Opt. Lett.* 2009)；Gansel *et al.* (*Science* 2009)；Hu *et al.* (*Opt. Express* 2016)；He *et al.* (*Adv. Opt. Mater.* 2019)；Wang & Wang (*Optica* 2021；*Laser Photonics Rev.* 2022) |
 | **内容主线** | 金属等离激元瓶颈与新材料 → **PB 几何相位原理（直观 + 琼斯矩阵 + 庞加莱球）** → 全介质硅基原型器件 → PB + 共振宽带消色差 → 中红外 3D 螺旋面圆二色超透镜四代演进 |
-| **配套图** | 4 张原创原理与数值图 + 29 张精修课件原片 |
+| **配套图** | 4 张原创原理与数值图 + 33 张精修课件原片 |
 
 ---
 
@@ -633,6 +633,42 @@ $$
 
 *课件原片（p.130）：Wang & Wang (Laser & Photonics Reviews 16, 2200346, 2022)——正交旋向耦合混合螺旋面（HHS）将交叉极化转换效率提升至 78.5%（比传统结构高 20 倍），翻转 $180^\circ$ 即可切换双向手性成像*
 
+为了看清 HHS 为什么能把交叉圆偏振转换效率从 4.5% 一口气拔高到 78.5%、又为什么翻转 $180^\circ$ 就能反转手性，下面三张补充课件给出了完整的物理机制拆解：
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/course-metasurface-pb-phase/slide_hhs_bidirectional_cd.jpg" alt="课件原片：HHS 正向与翻转 180 度后的双向手性反转透射谱" />
+</div>
+
+*课件原片（HHS Fig. 2）：正向（Forward）与翻转 $180^\circ$（Flipped-up）后的四分量透射率（$$T_{LL}, T_{LR}, T_{RL}, T_{RR}$$）与 CD 对比——翻转器件后，LCP 与 RCP 的高透射交叉通道精准互换，且相比普通嵌套结构（NHS），交叉偏振通道 $$T_{LR}$$ / $$T_{RL}$$ 占据绝对主导*
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/course-metasurface-pb-phase/slide_hhs_upper_half_conversion.jpg" alt="课件原片：上半段右旋螺旋面对 LCP 与 RCP 的透反射分量定量拆解" />
+</div>
+
+*课件原片（HHS Fig. S3）：单看上半段右旋螺旋面的能量去向——(a) LCP 入射时，反射中 RCP 占 38%、LCP 占 18%，透射中 LCP 20%、RCP 19%；(b) RCP 入射时，透射 RCP 高达 55%，反射 LCP 占 30%*
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/course-metasurface-pb-phase/slide_hhs_coupling_mechanism.jpg" alt="课件原片：HHS 上下反旋螺旋面的多轮耦合与偏振转换机理" />
+</div>
+
+*课件原片（HHS Fig. 5）：调节上下半段螺旋面的比例参数 $k$（在 $k=50\%$ 处实现最佳耦合）与图 h 的多轮内部反射/偏振转换示意——LCP 先穿过下半段左旋螺旋面，在上半段右旋螺旋面被部分转为 RCP 透射输出，反射回来的光又在上下两段反旋螺旋面构成的“手性法珀腔”内经历第 2 轮、第 3 轮往返转换，把原本浪费掉的反射能量反复泵浦进交叉偏振透射通道*
+
+下面这张实验光路图完整展示了该双向超透镜在 3500、4000、4500 nm 的聚焦实测，也正好引出中红外光学测量里一个极易被忽略的工程核心器件——**斩波器（Chopper）**：
+
+<div style="text-align: center;">
+  <img src="/assets/posts_figs/course-metasurface-pb-phase/slide_hhs_exp_chopper_setup.jpg" alt="课件原片：HHS 双向手性聚焦实验光路（含斩波器 Chopper）与实测焦斑" />
+</div>
+
+*课件原片（HHS Fig. 8）：中红外手性聚焦实验装置——SiN 红外光源经闪耀光栅分光、**斩波器（Chopper）**调制、准直器、线偏振片（LP）与四分之一波片（QWP）入射至正向或翻转 $180^\circ$ 的 HHS 超透镜，再经放大镜头 L1/L2 进入红外相机并做锁相提取，3500–4500 nm 宽波段内清晰实现双向手性切换聚焦*
+
+> **实验要点补充：斩波器（Chopper）+ 锁相放大器（Lock-in Amplifier）为什么能“变魔术”一样去除杂散光？**
+>
+> 中红外光学实验中，斩波器与锁相放大器几乎是标配组合，其抑制背景杂散光的物理机制与适用边界可以概括为以下四点：
+> 1. **斩波器干什么**：它本质上是一个由精密电机带动、以固定参考频率 $f_{\rm ref}$（典型几十到几百 Hz）匀速旋转的开孔扇叶轮，把连续光（CW）周期性“切”成已知频率 $f_{\rm ref}$ 的方波调制光，同时输出一路同频同相的电参考信号送给锁相放大器（或红外相机的锁相帧处理程序）。
+> 2. **为什么中红外实验尤其离不开它**：在 3–5 μm 中红外波段，室温（~300 K）下的光学平台、镜架、空气甚至镜头和探测器外壳本身都在持续发射黑体热辐射；再加上环境杂散光与探测器暗电流漂移，这些**直流（DC，零频）或缓慢变化的背景噪声**往往比穿过亚毫米超表面样品的微弱有用信号强出好几个数量级，直接拍照或测功率会被彻底淹没。
+> 3. **锁相提取（相敏检波）原理**：锁相放大器把探测器总信号 $$V(t)=V_{\rm sig}\cos(2\pi f_{\rm ref} t)+V_{\rm bg}+V_{\rm noise}(t)$$ 乘以同频参考信号 $\cos(2\pi f_{\rm ref} t)$ 后再做长时间低通积分。由三角函数正交性，只有**频率严格等于 $f_{\rm ref}$ 且相位锁定**的有用信号才会积分出稳定的非零直流输出 $\frac{1}{2}V_{\rm sig}$；而**未经斩波的室温热背景 $V_{\rm bg}$、环境杂散光及其他频段的宽带噪声在积分后统统归零**！
+> 4. **关键边界矫正**：斩波器 + 锁相剔除的是**“斩波器之后”引入的全部环境杂散光、热背景与电路直流漂移**；如果某种杂散光（例如光源里没滤干净的其他波长光）在**斩波器之前**就已经混进光束并同样被扇叶切成了 $f_{\rm ref}$，锁相放大器是分不出来的——那部分必须靠前置的闪耀光栅单色仪或带通滤光片来剔除。
+
 把这四代器件放在同一张坐标图里，从基础原理探索到高性能工程器件的演进脉络一目了然：
 
 <div style="text-align: center;">
@@ -736,3 +772,8 @@ $$
 | 单个颗粒的局域表面等离激元（LSP）共振与损耗根源 | 《[LSP 笔记](/learning/2026/11/10/course-LSP-localized-plasmon.html)》§5–§7 |
 | 传播型 SPP（理解 NDHS 嵌套双螺旋面间的 SPP 相长干涉） | 《[SPPs 笔记](/learning/2026/10/27/course-SPP-plasmonics.html)》 |
 | 相位、波矢、倏逝波与电磁边界条件 | 《[预备知识](/learning/2026/11/17/basics-electromagnetics-for-plasmonics.html)》 |
+| **第四讲：全介质米氏共振、全斯托克斯成像与连续域束缚态（BIC）** | 《[超表面（四）](/learning/2026/12/29/course-metasurface-mie-stokes-bic.html)》 |
+
+---
+
+> **下一篇**：《[超表面（四）：全介质米氏共振、全斯托克斯成像与连续域束缚态（BIC）](/learning/2026/12/29/course-metasurface-mie-stokes-bic.html)》——从高折射率全介质米氏共振与耦合完美吸收出发，系统讲透 CD vs ER 指标陷阱、全斯托克斯偏振成像与玻璃布儒斯特角效应，并用一张“光线（Light Line）”图打通 SPP、导模共振（GMR）与连续域束缚态（BIC）。
